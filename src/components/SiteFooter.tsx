@@ -79,12 +79,12 @@ export function SiteFooter() {
         </div>
       </section>
 
-      {/* Main Warm Beige Editorial Footer */}
-      <div className="bg-rose-soft text-ink pt-14 pb-24 md:pb-12 px-4 sm:px-6 lg:px-8 border-t border-line">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 pb-12 border-b border-ink/15">
+      {/* Main Dark Brown Editorial Footer */}
+      <div className="bg-ink text-blush pt-14 pb-24 md:pb-12 px-4 sm:px-6 lg:px-8 border-t border-line/20">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 pb-12 border-b border-blush/15">
           <div className="space-y-4">
-            <Logo className="justify-start" />
-            <p className="text-sm text-ink/80 leading-relaxed max-w-xs">
+            <Logo inverted className="justify-start" />
+            <p className="text-sm text-blush/80 leading-relaxed max-w-xs">
               {settings.tagline}
             </p>
             <div className="pt-1 flex items-center gap-4 text-xs">
@@ -92,7 +92,7 @@ export function SiteFooter() {
                 href={settings.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-semibold text-berry hover:text-ink underline underline-offset-4"
+                className="inline-flex items-center gap-1.5 text-rose-soft hover:text-blush underline underline-offset-4"
               >
                 <InstagramIcon className="w-3.5 h-3.5" />
                 <span>{settings.instagramHandle}</span>
@@ -101,12 +101,12 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-berry mb-4">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-rose-soft mb-4">
               Explore Shop
             </h3>
-            <ul className="space-y-2.5 text-sm text-ink/85">
+            <ul className="space-y-2.5 text-sm text-blush/85">
               <li>
-                <Link href="/shop" className="hover:text-berry transition-colors">
+                <Link href="/shop" className="hover:text-blush transition-colors">
                   All Handbags
                 </Link>
               </li>
@@ -114,7 +114,7 @@ export function SiteFooter() {
                 <li key={cat.id}>
                   <Link
                     href={`/shop?category=${cat.slug}`}
-                    className="hover:text-berry transition-colors"
+                    className="hover:text-blush transition-colors"
                   >
                     {cat.name}
                   </Link>
@@ -123,7 +123,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/shop?filter=bestsellers"
-                  className="hover:text-berry transition-colors"
+                  className="hover:text-blush transition-colors"
                 >
                   Bestsellers
                 </Link>
@@ -132,27 +132,27 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-berry mb-4">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-rose-soft mb-4">
               Customer Care
             </h3>
-            <ul className="space-y-2.5 text-sm text-ink/85">
+            <ul className="space-y-2.5 text-sm text-blush/85">
               <li>
-                <Link href="/track" className="hover:text-berry transition-colors">
+                <Link href="/track" className="hover:text-blush transition-colors">
                   Track Your Order
                 </Link>
               </li>
               <li>
-                <Link href="/account" className="hover:text-berry transition-colors">
+                <Link href="/account" className="hover:text-blush transition-colors">
                   My Account & Orders
                 </Link>
               </li>
               <li>
-                <Link href="/shipping" className="hover:text-berry transition-colors">
+                <Link href="/shipping" className="hover:text-blush transition-colors">
                   Shipping & Delivery
                 </Link>
               </li>
               <li>
-                <Link href="/returns" className="hover:text-berry transition-colors">
+                <Link href="/returns" className="hover:text-blush transition-colors">
                   Returns & Exchange Policy
                 </Link>
               </li>
@@ -160,27 +160,27 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-berry mb-4">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-rose-soft mb-4">
               The Brand
             </h3>
-            <ul className="space-y-2.5 text-sm text-ink/85">
+            <ul className="space-y-2.5 text-sm text-blush/85">
               <li>
-                <Link href="/about" className="hover:text-berry transition-colors">
+                <Link href="/about" className="hover:text-blush transition-colors">
                   About The Iconic Bags
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-berry transition-colors">
+                <Link href="/contact" className="hover:text-blush transition-colors">
                   Contact Us
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-berry transition-colors">
+                <Link href="/terms" className="hover:text-blush transition-colors">
                   Terms & Conditions
                 </Link>
               </li>
               <li>
-                <Link href="/privacy" className="hover:text-berry transition-colors">
+                <Link href="/privacy" className="hover:text-blush transition-colors">
                   Privacy Policy
                 </Link>
               </li>
@@ -188,7 +188,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink/75">
+        <div className="max-w-7xl mx-auto pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blush/75">
           <p>© {new Date().getFullYear()} The Iconic Bags. All rights reserved.</p>
           <p>Free Shipping Across India · Prepaid Checkout via Razorpay</p>
         </div>
