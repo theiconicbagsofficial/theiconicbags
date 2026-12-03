@@ -495,4 +495,9 @@ export function SiteHeader() {
                 Instagram {settings.instagramHandle}
               </a>
             </div>
-  
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
