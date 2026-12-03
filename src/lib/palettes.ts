@@ -1,7 +1,7 @@
 export type PaletteId =
-  | "navy-ivory"
-  | "black-gold"
   | "warm-neutrals"
+  | "black-gold"
+  | "navy-ivory"
   | "sage-cream"
   | "rose-burgundy"
   | "terracotta-sand";
@@ -26,25 +26,25 @@ export interface PaletteOption {
 
 export const PALETTE_OPTIONS: PaletteOption[] = [
   {
-    id: "navy-ivory",
-    number: 2,
-    name: "Navy & Ivory",
+    id: "warm-neutrals",
+    number: 1,
+    name: "Warm Beige",
     isDefault: true,
     tokens: {
-      blush: "#FBF8F3",
-      cream: "#F2ECE2",
-      ink: "#1B2236",
-      rose: "#B08D57",
-      berry: "#1F2A44",
-      roseSoft: "#E6D8BE",
-      gold: "#1F2A44",
-      line: "#E3DACB",
-      muted: "#575F6F",
+      blush: "#FAF6EE",
+      cream: "#EFE4D2",
+      ink: "#2B2118",
+      rose: "#A67C52",
+      berry: "#5C4028",
+      roseSoft: "#E3D2B8",
+      gold: "#6E4A2C",
+      line: "#DFD2BE",
+      muted: "#635547",
     },
   },
   {
     id: "black-gold",
-    number: 1,
+    number: 2,
     name: "Black & Gold",
     tokens: {
       blush: "#FAF7F0",
@@ -59,19 +59,19 @@ export const PALETTE_OPTIONS: PaletteOption[] = [
     },
   },
   {
-    id: "warm-neutrals",
+    id: "navy-ivory",
     number: 3,
-    name: "Warm Neutrals",
+    name: "Navy & Ivory",
     tokens: {
-      blush: "#FAF6EF",
-      cream: "#F1E8DA",
-      ink: "#2B2118",
-      rose: "#A47148",
-      berry: "#6E4A2C",
-      roseSoft: "#E3CDB2",
-      gold: "#6E4A2C",
-      line: "#E4D7C4",
-      muted: "#655849",
+      blush: "#FBF8F3",
+      cream: "#F2ECE2",
+      ink: "#1B2236",
+      rose: "#B08D57",
+      berry: "#1F2A44",
+      roseSoft: "#E6D8BE",
+      gold: "#1F2A44",
+      line: "#E3DACB",
+      muted: "#575F6F",
     },
   },
   {
@@ -124,4 +124,4 @@ export const PALETTE_OPTIONS: PaletteOption[] = [
   },
 ];
 
-export const DEFAULT_PALETTE_ID: PaletteId = "navy-ivory";
+export const DEFAULT_PALETTE_ID: PaletteId = "warm-neutrals";

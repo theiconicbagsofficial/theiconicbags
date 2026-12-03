@@ -81,13 +81,13 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 no-print">
       {/* Announcement Bar */}
-      <div className="bg-berry text-blush text-[11px] sm:text-xs tracking-[0.14em] uppercase py-2.5 px-4 text-center border-b border-line/15">
+      <div className="bg-rose-soft text-ink text-[11px] sm:text-xs tracking-[0.14em] uppercase py-2.5 px-4 text-center border-b border-line font-semibold">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-3 flex-wrap">
           <span>{settings.announcementText}</span>
-          <span className="hidden sm:inline opacity-50" aria-hidden="true">
+          <span className="hidden sm:inline opacity-45" aria-hidden="true">
             |
           </span>
-          <span className="hidden sm:inline opacity-90">
+          <span className="hidden sm:inline text-muted font-medium">
             Handcrafted Silhouettes · Prepaid Checkout
           </span>
         </div>
@@ -95,7 +95,7 @@ export function SiteHeader() {
 
       {/* Main Split Editorial Bar */}
       <div className="bg-blush/95 backdrop-blur-md border-b border-line">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[74px] grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] lg:h-[86px] grid grid-cols-[1fr_auto_1fr] items-center gap-2">
           {/* Left Navigation (Desktop) & Hamburger (Mobile) */}
           <div className="flex items-center gap-1 lg:gap-6">
             <button

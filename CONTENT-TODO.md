@@ -5,8 +5,8 @@ Track every client input still needed and where it plugs in.
 | Needed from Tanya / Client | Status | Where it goes |
 |---|---|---|
 | Signed Quotation (`Iconic-Bags-Quotation.pdf` / `.html`) | Pending | `docs/quotation/` (scope verification before Admin UI & Stage B) |
-| Official Logo (note: two draft PNGs exist in `Downloads`: `The Iconic Bags Luxury Logo.png` and `The Iconic Bags Boutique Logo.png` — confirm if one is final or send vector/PNG) | Pending confirmation | `src/components/Logo.tsx`, `src/app/icon.svg` / favicon, email header, Razorpay checkout |
-| Palette choice from the 6 options (or derived from final logo) | Pending (Navy & Ivory active as default) | `src/app/globals.css` theme tokens |
+| Official Logo | Supplied & applied (`public/images/logo-dark.png`, `logo-light.png`) | `src/components/Logo.tsx`, `src/app/icon.svg` |
+| Palette choice from the 6 options (or derived from final logo) | Warm Beige active (replaced blue per client request) | `src/app/globals.css`, `src/lib/palettes.ts` |
 | Homepage banner photos and headlines (2 to 3) | Placeholder studio photos (`public/images/sample/`) | Banner slider data (Admin > Settings > Banners in Stage B) |
 | Categories (names and 1 photo each) | Placeholder 5 bag styles | Shop by Style & `/shop` filters (Admin > Categories in Stage B) |
 | Initial products: name, category, 3 to 5 photos per product, colour variants + per-colour stock, MRP, selling price, description, material, dimensions, care, New/Bestseller flags | Placeholder 12 sample products | Catalogue & Product Detail pages (entered via Admin > Products in Stage B) |

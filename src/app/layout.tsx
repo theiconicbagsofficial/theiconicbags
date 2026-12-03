@@ -44,7 +44,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-palette="navy-ivory"
+      data-palette="warm-neutrals"
       className={`${fraunces.variable} ${manrope.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-blush text-ink font-sans antialiased">
