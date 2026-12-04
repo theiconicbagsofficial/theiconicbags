@@ -19,19 +19,18 @@ export default function AboutPage() {
 
       <div className="bg-elevated border border-line rounded-[2px] p-6 sm:p-10 space-y-6">
         <p className="font-serif text-2xl sm:text-3xl text-ink leading-snug">
-          Built around balanced structure, mindful organization, and finishes
-          that pair quietly with every wardrobe.
+          The Iconic Bags is a home grown brand by a girl who loves to explore
+          and is passionate of what she does.
         </p>
         <div className="space-y-4 text-sm sm:text-base text-muted leading-relaxed">
           <p>
-            The Iconic Bags brings together structured totes, daily crossbodies,
-            crescent shoulder bags, top-handle silhouettes, and framed evening
-            clutches designed for real daily movement.
+            The brand provides wide range of Designer and unique Bags at
+            affordable pricing.
           </p>
           <p>
-            This section currently uses neutral placeholder brand copy while
-            Tanya Agarwal supplies the final founder story, studio background,
-            and atelier tagline.
+            Curated across structured totes, daily crossbodies, crescent
+            shoulder bags, top-handle silhouettes, and party clutches for real
+            everyday style.
           </p>
         </div>
 
