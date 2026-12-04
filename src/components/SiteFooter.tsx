@@ -77,8 +77,8 @@ export function SiteFooter() {
         </div>
       </section>
 
-      {/* Main Dark Brown Editorial Footer */}
-      <div className="bg-ink text-blush pt-14 pb-24 md:pb-12 px-4 sm:px-6 lg:px-8 border-t border-line/20">
+      {/* Main Dark Editorial Footer */}
+      <div className="bg-ink text-blush pt-14 pb-12 px-4 sm:px-6 lg:px-8 border-t border-line/20">
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 pb-12 border-b border-blush/15">
           <div className="space-y-4">
             <Logo inverted className="justify-start" />

@@ -94,14 +94,14 @@ export function SiteHeader() {
 
       {/* Main Split Editorial Bar */}
       <div className="bg-blush/95 backdrop-blur-md border-b border-line">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] lg:h-[86px] grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-[72px] lg:h-[86px] grid grid-cols-[1fr_auto_1fr] items-center gap-1 sm:gap-2">
           {/* Left Navigation (Desktop) & Hamburger (Mobile) */}
-          <div className="flex items-center gap-1 lg:gap-6">
+          <div className="flex items-center gap-0.5 sm:gap-1 lg:gap-6">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 -ml-2 text-ink hover:text-berry transition-colors"
+              className="lg:hidden inline-flex items-center justify-center w-10 sm:w-11 h-11 -ml-1.5 sm:-ml-2 text-ink hover:text-berry transition-colors"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -110,7 +110,7 @@ export function SiteHeader() {
               type="button"
               onClick={() => setIsSearchOpen(!isSearchOpen)}
               aria-label="Search handbags"
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 text-ink hover:text-berry transition-colors"
+              className="lg:hidden inline-flex items-center justify-center w-10 sm:w-11 h-11 text-ink hover:text-berry transition-colors"
             >
               <Search className="w-5 h-5" />
             </button>
@@ -239,7 +239,7 @@ export function SiteHeader() {
           </div>
 
           {/* Right Utility Actions */}
-          <div className="flex items-center justify-end gap-1 sm:gap-2">
+          <div className="flex items-center justify-end gap-0.5 sm:gap-2">
             <Link
               href="/track"
               className="hidden xl:inline-flex items-center text-xs font-semibold uppercase tracking-[0.15em] text-muted hover:text-ink px-2.5 py-2 transition-colors"
@@ -260,11 +260,11 @@ export function SiteHeader() {
             <Link
               href="/favourites"
               aria-label={`Favourites (${favourites.length} saved)`}
-              className="relative inline-flex items-center justify-center w-11 h-11 text-ink hover:text-berry transition-colors"
+              className="relative inline-flex items-center justify-center w-10 sm:w-11 h-11 text-ink hover:text-berry transition-colors"
             >
               <Heart className="w-[19px] h-[19px]" />
               {favourites.length > 0 && (
-                <span className="absolute top-1.5 right-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-berry text-blush text-[10px] font-bold flex items-center justify-center tabular-nums">
+                <span className="absolute top-1.5 right-1 sm:right-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-berry text-blush text-[10px] font-bold flex items-center justify-center tabular-nums">
                   {favourites.length}
                 </span>
               )}
@@ -273,13 +273,13 @@ export function SiteHeader() {
             <Link
               href={customer ? "/account" : "/login"}
               aria-label={customer ? "My account" : "Sign in"}
-              className="hidden sm:inline-flex relative items-center justify-center w-11 h-11 text-ink hover:text-berry transition-colors"
+              className="relative inline-flex items-center justify-center w-10 sm:w-11 h-11 text-ink hover:text-berry transition-colors"
             >
               <User className="w-[19px] h-[19px]" />
               {customer && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-gold"
+                  className="absolute top-2.5 right-2 sm:right-2.5 w-2 h-2 rounded-full bg-gold"
                 />
               )}
             </Link>
@@ -288,7 +288,7 @@ export function SiteHeader() {
               type="button"
               onClick={() => setIsCartOpen(true)}
               aria-label={`Open shopping bag (${cartCount} items)`}
-              className="relative inline-flex items-center justify-center w-11 h-11 -mr-1.5 sm:mr-0 text-ink hover:text-berry transition-colors"
+              className="relative inline-flex items-center justify-center w-10 sm:w-11 h-11 -mr-1.5 sm:mr-0 text-ink hover:text-berry transition-colors"
             >
               <ShoppingBag className="w-[19px] h-[19px]" />
               <span

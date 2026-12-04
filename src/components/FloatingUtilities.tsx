@@ -23,7 +23,7 @@ export function FloatingUtilities() {
         <div
           role="status"
           aria-live="polite"
-          className={`pointer-events-none fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 text-xs font-medium tracking-wide border shadow-xl rounded-[2px] max-w-[92vw] text-center ${
+          className={`pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 text-xs font-medium tracking-wide border shadow-xl rounded-[2px] max-w-[92vw] text-center ${
             toast.tone === "error"
               ? "bg-ink text-blush border-rose"
               : "bg-berry text-blush border-rose/40"
@@ -35,7 +35,7 @@ export function FloatingUtilities() {
 
       {/* Floating WhatsApp Button (Storefront only; automatically hidden when empty) */}
       {!isAdminRoute && primaryWhatsApp && (
-        <div className="fixed bottom-[74px] md:bottom-5 right-3 sm:right-4 z-30">
+        <div className="fixed bottom-4 sm:bottom-5 right-3 sm:right-4 z-30">
           {settings.isPreviewSampleContact ? (
             <button
               type="button"
