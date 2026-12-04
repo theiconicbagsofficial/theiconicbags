@@ -2,14 +2,11 @@
 
 import {
   ArrowUpRight,
-  FileText,
   FolderOpen,
   Image as ImageIcon,
   LayoutDashboard,
   LogOut,
-  Mail,
   Menu,
-  Newspaper,
   Package,
   RotateCcw,
   Settings,
@@ -51,7 +48,6 @@ export function AdminShell({
     logoutAdmin,
     resetSampleData,
     orders,
-    contactMessages,
   } = useStore();
 
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -59,10 +55,6 @@ export function AdminShell({
   const pendingFulfilCount = useMemo(
     () => orders.filter((o) => o.status === "CONFIRMED" || o.status === "PACKING").length,
     [orders]
-  );
-  const unreadMessagesCount = useMemo(
-    () => contactMessages.filter((m) => (m.status ?? "NEW") === "NEW").length,
-    [contactMessages]
   );
 
   const navItems: NavItem[] = [
@@ -73,26 +65,15 @@ export function AdminShell({
       icon: ShoppingBag,
       badge: pendingFulfilCount,
     },
-    { href: "/admin/orders/bills", label: "Monthly Bills", icon: FileText },
     { href: "/admin/products", label: "Products", icon: Package },
     { href: "/admin/categories", label: "Categories", icon: FolderOpen },
     { href: "/admin/customers", label: "Customers", icon: Users },
-    {
-      href: "/admin/messages",
-      label: "Messages",
-      icon: Mail,
-      badge: unreadMessagesCount,
-    },
-    { href: "/admin/newsletter", label: "Subscribers", icon: Newspaper },
     { href: "/admin/banners", label: "Banners", icon: ImageIcon },
     { href: "/admin/settings", label: "Settings", icon: Settings },
   ];
 
   const isNavActive = (item: NavItem) => {
     if (item.exact) return pathname === item.href;
-    if (item.href === "/admin/orders" && pathname.startsWith("/admin/orders/bills")) {
-      return false;
-    }
     return pathname === item.href || pathname.startsWith(`${item.href}/`);
   };
 

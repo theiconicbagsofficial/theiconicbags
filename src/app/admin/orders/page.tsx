@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckSquare, FileText, PackageCheck, Search } from "lucide-react";
+import { CheckSquare, PackageCheck, Search } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
@@ -65,15 +65,6 @@ export default function AdminOrdersPage() {
     <AdminShell
       title="Orders & Dispatch"
       description="Inspect prepaid orders, move confirmed orders into packing, record courier tracking details, and view plain invoices."
-      actions={
-        <Link
-          href="/admin/orders/bills"
-          className="inline-flex items-center gap-1.5 px-4 py-2 border border-berry bg-cream text-ink text-xs font-semibold uppercase tracking-[0.14em] rounded-[2px] hover:bg-berry hover:text-blush transition-colors min-h-[38px]"
-        >
-          <FileText className="w-3.5 h-3.5" />
-          <span>Monthly Bills</span>
-        </Link>
-      }
     >
       <div className="space-y-5">
         {/* Status Filter Tabs */}

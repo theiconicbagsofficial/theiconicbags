@@ -17,7 +17,7 @@ import { StatusPill } from "@/components/ui/Primitives";
 import { formatInr, formatOrderDate } from "@/lib/format";
 
 export default function AdminDashboardPage() {
-  const { orders, allProducts, contactMessages, newsletter } = useStore();
+  const { orders, allProducts } = useStore();
 
   const metrics = useMemo(() => {
     const paidOrders = orders.filter(
@@ -161,19 +161,19 @@ export default function AdminDashboardPage() {
 
           <div className="bg-elevated border border-line rounded-[2px] p-5 space-y-2">
             <div className="flex items-center justify-between text-xs text-muted uppercase tracking-wider font-semibold">
-              <span>Audience & Concierge</span>
+              <span>Ordering Customers</span>
               <Users className="w-4 h-4 text-berry" />
             </div>
             <p className="font-serif text-3xl text-ink tabular-nums">
-              {newsletter.length}{" "}
-              <span className="text-sm font-sans text-muted font-normal">
-                subscribers
-              </span>
+              {metrics.uniqueCustomers}
             </p>
-            <p className="text-xs text-muted">
-              {metrics.uniqueCustomers} ordering customers ·{" "}
-              {contactMessages.filter((m) => (m.status ?? "NEW") === "NEW").length} unread messages
-            </p>
+            <Link
+              href="/admin/customers"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-berry hover:underline"
+            >
+              <span>View Customers</span>
+              <ArrowRight className="w-3 h-3" />
+            </Link>
           </div>
         </div>
 
@@ -191,10 +191,10 @@ export default function AdminDashboardPage() {
                 </h2>
               </div>
               <Link
-                href="/admin/orders/bills"
+                href="/admin/orders"
                 className="text-xs font-semibold text-berry underline underline-offset-4 hover:text-ink"
               >
-                Monthly Bills
+                All Orders
               </Link>
             </div>
 
