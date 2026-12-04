@@ -14,6 +14,7 @@ export const SAMPLE_STUDIO_IMAGES: { label: string; url: string }[] = [
   { label: "Banner 1: Crystal Pyramid Clutch", url: "/images/banners/banner-1.jpg" },
   { label: "Banner 2: Velvet Ghungroo Potlis", url: "/images/banners/banner-2.jpg" },
   { label: "Banner 3: Kundan Stonework Clutches", url: "/images/banners/banner-3.jpg" },
+  { label: "Banner 4: Embroidered Sequin Sling", url: "/images/banners/banner-4.jpg" },
   { label: "Navy Work Tote", url: "/images/sample/tote-navy.jpg" },
   { label: "Ivory Structured Tote", url: "/images/sample/tote-ivory.jpg" },
   { label: "Cognac Crossbody", url: "/images/sample/crossbody-cognac.jpg" },
@@ -76,6 +77,18 @@ export const MOCK_BANNERS: HeroBanner[] = [
     ctaHref: "/shop?category=evening-clutches",
     imageUrl: "/images/banners/banner-3.jpg",
     displayOrder: 3,
+    isActive: true,
+  },
+  {
+    id: "banner-4",
+    eyebrow: "Artisan Textured · Sequin Sling",
+    title: "Botanical Embroidery & Pearl Tassels.",
+    subtitle:
+      "Tactile sage and marigold sequin floral artistry paired with a metallic pearl-tipped drawstring strap.",
+    ctaLabel: "Shop Shoulder & Sling Bags",
+    ctaHref: "/shop",
+    imageUrl: "/images/banners/banner-4.jpg",
+    displayOrder: 4,
     isActive: true,
   },
 ];
