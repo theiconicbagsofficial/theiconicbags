@@ -475,7 +475,7 @@ export function ProductForm({ initialProduct }: { initialProduct?: Product }) {
                     <label className="block text-[11px] text-muted">
                       Photo URLs (Studio Sample Preset or Custom URL)
                     </label>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
                       <div className="relative w-10 h-12 bg-cream border border-line shrink-0 rounded-[2px] overflow-hidden">
                         <Image
                           src={col.images[0] || "/images/sample/tote-navy.jpg"}
@@ -499,7 +499,7 @@ export function ProductForm({ initialProduct }: { initialProduct?: Product }) {
                           }
                         }}
                         aria-label="Pick studio sample photo"
-                        className="h-10 px-2 bg-elevated border border-line text-xs rounded-[2px] flex-1"
+                        className="h-10 px-2 bg-elevated border border-line text-xs rounded-[2px] flex-1 min-w-0 w-full"
                       >
                         {SAMPLE_STUDIO_IMAGES.map((preset) => (
                           <option key={preset.url} value={preset.url}>

@@ -11,6 +11,9 @@ import type {
 } from "@/lib/types";
 
 export const SAMPLE_STUDIO_IMAGES: { label: string; url: string }[] = [
+  { label: "Banner 1: Crystal Pyramid Clutch", url: "/images/banners/banner-1.jpg" },
+  { label: "Banner 2: Velvet Ghungroo Potlis", url: "/images/banners/banner-2.jpg" },
+  { label: "Banner 3: Kundan Stonework Clutches", url: "/images/banners/banner-3.jpg" },
   { label: "Navy Work Tote", url: "/images/sample/tote-navy.jpg" },
   { label: "Ivory Structured Tote", url: "/images/sample/tote-ivory.jpg" },
   { label: "Cognac Crossbody", url: "/images/sample/crossbody-cognac.jpg" },
@@ -20,9 +23,6 @@ export const SAMPLE_STUDIO_IMAGES: { label: string; url: string }[] = [
   { label: "Espresso Top-Handle", url: "/images/sample/tophandle-espresso.jpg" },
   { label: "Burgundy Satchel", url: "/images/sample/satchel-burgundy.jpg" },
   { label: "Pearl Ivory Clutch", url: "/images/sample/clutch-ivory.jpg" },
-  { label: "Hero Tote Editorial", url: "/images/sample/hero-tote.jpg" },
-  { label: "Hero Crossbody Editorial", url: "/images/sample/hero-crossbody.jpg" },
-  { label: "Hero Clutch Editorial", url: "/images/sample/hero-clutch.jpg" },
 ];
 
 export const MOCK_SETTINGS: SiteSettings = {
@@ -44,37 +44,37 @@ export const MOCK_SETTINGS: SiteSettings = {
 export const MOCK_BANNERS: HeroBanner[] = [
   {
     id: "banner-1",
-    eyebrow: "New Season Edit · 2026",
-    title: "Structured Form. Quiet Confidence.",
+    eyebrow: "Festive Edit · Crystal Carry",
+    title: "Faceted Radiance for Celebrations.",
     subtitle:
-      "Refined everyday totes and sculpted silhouettes finished with brushed brass hardware. Complimentary shipping across India.",
-    ctaLabel: "Explore Structured Totes",
-    ctaHref: "/shop?category=structured-totes",
-    imageUrl: "/images/sample/hero-tote.jpg",
+      "Hand-embellished geometric evening clutches caught in warm metallic chainwork and prism detail. Complimentary shipping across India.",
+    ctaLabel: "Shop Evening Clutches",
+    ctaHref: "/shop?category=evening-clutches",
+    imageUrl: "/images/banners/banner-1.jpg",
     displayOrder: 1,
     isActive: true,
   },
   {
     id: "banner-2",
-    eyebrow: "Signature Carry",
-    title: "Crossbodies Built for Effortless Pace.",
+    eyebrow: "Heritage Craft · Potli Collection",
+    title: "Velvet Drapes & Beaded Detailing.",
     subtitle:
-      "Balanced proportions, convertible straps, and mindful compartmentalisation in rich seasonal tones.",
-    ctaLabel: "Shop Crossbody Slings",
-    ctaHref: "/shop?category=crossbody-slings",
-    imageUrl: "/images/sample/hero-crossbody.jpg",
+      "Rich jewel-toned drawstring silhouettes finished with antique gold accents and hand-strung bead handles.",
+    ctaLabel: "Explore Statement Bags",
+    ctaHref: "/shop",
+    imageUrl: "/images/banners/banner-2.jpg",
     displayOrder: 2,
     isActive: true,
   },
   {
     id: "banner-3",
-    eyebrow: "After Hours",
-    title: "Evening Clutches with Architectural Clasp.",
+    eyebrow: "After Hours · Bridesmaid & Occasion",
+    title: "Intricate Stonework. Timeless Poise.",
     subtitle:
-      "Tactile finishes and timeless brass details crafted to carry seamlessly from celebrations to gallery evenings.",
-    ctaLabel: "Discover Evening Edit",
+      "Heirloom-inspired metallic box and crescent clutches tailored for wedding festivities and gallery evenings.",
+    ctaLabel: "Discover All Clutches",
     ctaHref: "/shop?category=evening-clutches",
-    imageUrl: "/images/sample/hero-clutch.jpg",
+    imageUrl: "/images/banners/banner-3.jpg",
     displayOrder: 3,
     isActive: true,
   },

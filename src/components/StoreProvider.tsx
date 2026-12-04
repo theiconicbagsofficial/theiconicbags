@@ -42,7 +42,7 @@ import type {
   SiteSettings,
 } from "@/lib/types";
 
-const STORAGE_KEY = "tib_preview_state_v3";
+const STORAGE_KEY = "tib_preview_state_v4";
 
 interface PersistedState {
   palette: PaletteId;
