@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowRight, Check, Compass, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, Compass, ShieldCheck, Truck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import { ProductCard } from "@/components/ProductCard";
 import { useStore } from "@/components/StoreProvider";
 import { SectionHeader } from "@/components/ui/Primitives";
@@ -219,83 +219,6 @@ export function NewArrivalsSection() {
             indexLabel={`0${idx + 1}`}
           />
         ))}
-      </div>
-    </section>
-  );
-}
-
-export function NewsletterSection() {
-  const { subscribeNewsletter } = useStore();
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "subscribed">("idle");
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const res = subscribeNewsletter(email);
-    if (res.ok) {
-      setStatus("subscribed");
-      setEmail("");
-    }
-  };
-
-  return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24">
-      <div className="border border-line bg-elevated rounded-[2px] px-6 py-10 sm:px-12 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div className="lg:col-span-6 space-y-2">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">
-            The Atelier Dispatch
-          </p>
-          <h2 className="font-serif text-2xl sm:text-3xl text-ink">
-            Receive New Drop Announcements
-          </h2>
-          <p className="text-sm text-muted max-w-md">
-            Be the first to know when seasonal silhouettes, new shades, and restocked favourites arrive.
-          </p>
-        </div>
-
-        <div className="lg:col-span-6">
-          {status === "subscribed" ? (
-            <div className="p-4 bg-cream border border-berry rounded-[2px] flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5 text-sm text-ink">
-                <Check className="w-4 h-4 text-berry shrink-0" />
-                <span>
-                  Thank you for subscribing to The Iconic Bags dispatch.
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setStatus("idle")}
-                className="text-xs font-semibold uppercase tracking-wider text-berry underline shrink-0"
-              >
-                Add another
-              </button>
-            </div>
-          ) : (
-            <form
-              onSubmit={handleSubmit}
-              className="flex flex-col sm:flex-row gap-2.5"
-            >
-              <label htmlFor="newsletter-email" className="sr-only">
-                Email address
-              </label>
-              <input
-                id="newsletter-email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email address"
-                className="flex-1 min-h-[46px] px-4 bg-blush border border-line text-sm text-ink placeholder:text-muted rounded-[2px] focus:outline-none focus:border-berry"
-              />
-              <button
-                type="submit"
-                className="min-h-[46px] px-7 bg-berry text-blush text-xs font-semibold uppercase tracking-[0.18em] rounded-[2px] hover:bg-ink transition-colors shrink-0"
-              >
-                Subscribe
-              </button>
-            </form>
-          )}
-        </div>
       </div>
     </section>
   );

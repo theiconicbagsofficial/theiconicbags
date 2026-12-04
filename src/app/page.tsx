@@ -3,7 +3,6 @@ import {
   BestsellersSection,
   BrandStorySection,
   NewArrivalsSection,
-  NewsletterSection,
   ShopByStyleSection,
 } from "@/components/home/HomeSections";
 import { getHeroBanners } from "@/lib/services/storefront";
@@ -18,7 +17,6 @@ export default function HomePage() {
       <BestsellersSection />
       <BrandStorySection />
       <NewArrivalsSection />
-      <NewsletterSection />
     </>
   );
 }
