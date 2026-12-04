@@ -1,25 +1,27 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
-import { useMemo } from "react";
 import { Logo } from "@/components/Logo";
 import { useStore } from "@/components/StoreProvider";
 import { InstagramIcon } from "@/components/ui/Primitives";
 
-export function SiteFooter() {
-  const { settings, products, categories } = useStore();
+const FOOTER_REELS = [
+  { id: "v1", src: "/videos/v1.mp4", label: "Showcase Reel 1" },
+  { id: "v2", src: "/videos/v2.mp4", label: "Showcase Reel 2" },
+  { id: "v3", src: "/videos/v3.mp4", label: "Showcase Reel 3" },
+  { id: "v4", src: "/videos/v4.mp4", label: "Showcase Reel 4" },
+  { id: "v5", src: "/videos/v5.mp4", label: "Showcase Reel 5" },
+];
 
-  const instagramStrip = useMemo(() => {
-    const best = products.filter((p) => p.isBestseller);
-    const rest = products.filter((p) => !p.isBestseller);
-    return [...best, ...rest].slice(0, 5);
-  }, [products]);
+export function SiteFooter() {
+  const { settings, categories } = useStore();
+  const instagramUrl =
+    settings.instagramUrl || "https://www.instagram.com/theiconicbags05/";
 
   return (
     <footer className="mt-20 no-print">
-      {/* Instagram-Style Bestseller Strip */}
+      {/* Instagram Reels Community Strip */}
       <section
         aria-label="Instagram community gallery"
         className="border-t border-line bg-cream/75 py-12 px-4 sm:px-6 lg:px-8"
@@ -35,7 +37,7 @@ export function SiteFooter() {
               </h2>
             </div>
             <a
-              href={settings.instagramUrl}
+              href={instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-berry hover:text-ink border-b border-berry pb-1 self-start sm:self-auto min-h-[44px] sm:min-h-0"
@@ -47,29 +49,32 @@ export function SiteFooter() {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
-            {instagramStrip.map((item) => (
+            {FOOTER_REELS.map((reel) => (
               <a
-                key={item.id}
-                href={settings.instagramUrl}
+                key={reel.id}
+                href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${item.name} on Instagram ${settings.instagramHandle}`}
-                className="group relative aspect-[3/4] overflow-hidden border border-line bg-blush rounded-[2px]"
+                aria-label={`${reel.label} on Instagram ${settings.instagramHandle}`}
+                className="group relative aspect-[3/4] overflow-hidden border border-line bg-ink rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-berry"
               >
-                <Image
-                  src={item.colors[0]?.images[0] ?? "/images/sample/tote-navy.jpg"}
-                  alt={item.name}
-                  fill
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                <video
+                  src={reel.src}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  className="w-full h-full object-cover pointer-events-none transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/45 transition-colors flex flex-col justify-between p-3 opacity-0 group-hover:opacity-100">
-                  <span className="self-end w-7 h-7 rounded-full bg-blush/90 text-ink flex items-center justify-center">
-                    <InstagramIcon className="w-3.5 h-3.5" />
-                  </span>
+                <span className="pointer-events-none absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-blush/90 text-ink flex items-center justify-center shadow-sm">
+                  <InstagramIcon className="w-3.5 h-3.5" />
+                </span>
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink/85 via-ink/30 to-transparent flex items-end justify-between p-3 opacity-0 group-hover:opacity-100 transition-opacity">
                   <span className="text-[11px] font-medium text-blush tracking-wide">
-                    {item.name}
+                    {settings.instagramHandle}
                   </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-blush shrink-0" />
                 </div>
               </a>
             ))}
