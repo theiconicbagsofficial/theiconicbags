@@ -6,7 +6,6 @@ import {
   FolderOpen,
   Image as ImageIcon,
   LayoutDashboard,
-  Lock,
   LogOut,
   Mail,
   Menu,
@@ -15,13 +14,13 @@ import {
   RotateCcw,
   Settings,
   ShoppingBag,
-  Sparkles,
   Users,
   X,
 } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import React, { useMemo, useState } from "react";
+import { AdminLoginCard } from "@/components/admin/AdminLoginCard";
 import { Logo } from "@/components/Logo";
 import { useStore } from "@/components/StoreProvider";
 
@@ -45,12 +44,10 @@ export function AdminShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const router = useRouter();
   const {
     isPreview,
     hydrated,
     adminUser,
-    loginAdmin,
     logoutAdmin,
     resetSampleData,
     orders,
@@ -99,50 +96,9 @@ export function AdminShell({
     return pathname === item.href || pathname.startsWith(`${item.href}/`);
   };
 
+  // Render Admin sign-in inline right at the current `/admin*` URL when signed out
   if (hydrated && !adminUser) {
-    return (
-      <div className="min-h-screen bg-blush flex items-center justify-center px-4 py-12">
-        <div className="max-w-md w-full bg-elevated border border-line rounded-[2px] p-8 space-y-6 text-center shadow-sm">
-          <div className="flex justify-center">
-            <Logo />
-          </div>
-          <div className="w-12 h-12 mx-auto bg-cream border border-line rounded-[2px] flex items-center justify-center">
-            <Lock className="w-5 h-5 text-berry" />
-          </div>
-          <div className="space-y-1.5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
-              Admin Workspace
-            </p>
-            <h1 className="font-serif text-2xl text-ink">Sign in required</h1>
-            <p className="text-xs text-muted leading-relaxed">
-              Sign in with the preview admin session to inspect products, orders, invoices, banners, and store settings.
-            </p>
-          </div>
-
-          <div className="space-y-2.5 pt-1">
-            <button
-              type="button"
-              onClick={() => loginAdmin()}
-              className="w-full min-h-[46px] bg-berry text-blush text-xs font-semibold uppercase tracking-[0.16em] rounded-[2px] hover:bg-ink transition-colors"
-            >
-              Demo Admin Sign In
-            </button>
-            <Link
-              href="/admin/login"
-              className="w-full min-h-[44px] border border-line bg-blush text-ink text-xs font-semibold uppercase tracking-[0.14em] rounded-[2px] inline-flex items-center justify-center hover:border-berry transition-colors"
-            >
-              Open Login Screen
-            </Link>
-            <Link
-              href="/"
-              className="inline-block text-xs text-muted underline underline-offset-4 hover:text-ink pt-2"
-            >
-              Return to Storefront
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
+    return <AdminLoginCard />;
   }
 
   const sidebarContent = (
@@ -211,10 +167,7 @@ export function AdminShell({
         </Link>
         <button
           type="button"
-          onClick={() => {
-            logoutAdmin();
-            router.push("/admin/login");
-          }}
+          onClick={logoutAdmin}
           className="w-full flex items-center gap-2 px-3 py-2 text-blush/80 hover:text-blush hover:bg-blush/10 rounded-[2px] transition-colors text-left"
         >
           <LogOut className="w-3.5 h-3.5" />
@@ -270,20 +223,14 @@ export function AdminShell({
 
             <div className="flex items-center gap-2 flex-wrap">
               {isPreview && (
-                <>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-cream border border-line text-[11px] font-medium text-ink rounded-[2px]">
-                    <Sparkles className="w-3 h-3 text-berry" />
-                    <span>Preview with sample data</span>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={resetSampleData}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-line bg-blush text-[11px] font-semibold uppercase tracking-[0.1em] text-berry hover:border-berry rounded-[2px] transition-colors min-h-[36px]"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    <span>Reset Sample Data</span>
-                  </button>
-                </>
+                <button
+                  type="button"
+                  onClick={resetSampleData}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-line bg-blush text-[11px] font-semibold uppercase tracking-[0.1em] text-berry hover:border-berry rounded-[2px] transition-colors min-h-[36px]"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset Sample Data</span>
+                </button>
               )}
               {actions}
             </div>

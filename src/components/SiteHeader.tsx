@@ -1,15 +1,11 @@
 "use client";
 
 import {
-  Check,
   ChevronDown,
   Heart,
   Menu,
-  Palette,
   Search,
-  Shield,
   ShoppingBag,
-  Sparkles,
   User,
   X,
 } from "lucide-react";
@@ -20,7 +16,6 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Logo } from "@/components/Logo";
 import { useStore } from "@/components/StoreProvider";
 import { formatInr } from "@/lib/format";
-import { PALETTE_OPTIONS } from "@/lib/palettes";
 
 const QUICK_SEARCHES = [
   "Structured Totes",
@@ -34,9 +29,6 @@ export function SiteHeader() {
   const pathname = usePathname();
   const router = useRouter();
   const {
-    isPreview,
-    palette,
-    setPalette,
     settings,
     products,
     categories,
@@ -50,14 +42,12 @@ export function SiteHeader() {
 
   const [shopMenuOpen, setShopMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [paletteMenuOpen, setPaletteMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     setShopMenuOpen(false);
     setMobileMenuOpen(false);
-    setPaletteMenuOpen(false);
     setIsSearchOpen(false);
   }, [pathname, setIsSearchOpen]);
 
@@ -87,12 +77,10 @@ export function SiteHeader() {
     router.push(trimmed ? `/shop?q=${encodeURIComponent(trimmed)}` : "/shop");
   };
 
-  const activePalette = PALETTE_OPTIONS.find((p) => p.id === palette) ?? PALETTE_OPTIONS[3];
-
   return (
     <header className="sticky top-0 z-40 no-print">
       {/* Announcement Bar */}
-      <div className="bg-rose-soft text-ink text-[11px] sm:text-xs tracking-[0.14em] uppercase py-2 px-4 text-center border-b border-line font-semibold">
+      <div className="bg-rose-soft text-ink text-[11px] sm:text-xs tracking-[0.14em] uppercase py-2.5 px-4 text-center border-b border-line font-semibold">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-3 flex-wrap">
           <span>{settings.announcementText}</span>
           <span className="hidden sm:inline opacity-45" aria-hidden="true">
@@ -103,79 +91,6 @@ export function SiteHeader() {
           </span>
         </div>
       </div>
-
-      {/* Slim Non-Overlapping UI Preview Strip */}
-      {isPreview && (
-        <div className="relative bg-cream/95 border-b border-line px-3 sm:px-6 lg:px-8 py-1.5 text-[11px]">
-          <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 font-medium text-ink">
-              <Sparkles className="w-3 h-3 text-berry shrink-0" />
-              <span>Preview with sample data</span>
-            </span>
-
-            <div className="flex items-center gap-2 sm:gap-3">
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={() => setPaletteMenuOpen((v) => !v)}
-                  aria-expanded={paletteMenuOpen}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blush border border-line rounded-[2px] font-semibold text-ink hover:border-berry transition-colors"
-                >
-                  <Palette className="w-3 h-3 text-berry" />
-                  <span>{activePalette?.name ?? "Sage & Cream"}</span>
-                  <ChevronDown className="w-3 h-3 text-muted" />
-                </button>
-
-                {paletteMenuOpen && (
-                  <div className="absolute right-0 top-full mt-1.5 w-[250px] bg-elevated border border-line shadow-xl rounded-[2px] p-2.5 z-50 space-y-1">
-                    <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
-                      Color Theme Options
-                    </p>
-                    {PALETTE_OPTIONS.map((opt) => {
-                      const active = opt.id === palette;
-                      return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => {
-                            setPalette(opt.id);
-                            setPaletteMenuOpen(false);
-                          }}
-                          className={`w-full flex items-center justify-between px-2.5 py-2 text-xs rounded-[2px] border text-left transition-colors ${
-                            active
-                              ? "border-berry bg-cream font-semibold text-ink"
-                              : "border-transparent hover:bg-blush text-ink"
-                          }`}
-                        >
-                          <span className="flex items-center gap-2">
-                            <span
-                              className="w-3.5 h-3.5 rounded-full border border-line shrink-0"
-                              style={{ backgroundColor: opt.tokens.berry }}
-                            />
-                            <span>
-                              {opt.name}
-                              {opt.isDefault ? " (Chosen)" : ""}
-                            </span>
-                          </span>
-                          {active && <Check className="w-3.5 h-3.5 text-berry shrink-0" />}
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-
-              <Link
-                href="/admin"
-                className="inline-flex items-center gap-1 px-2.5 py-1 bg-berry text-blush rounded-[2px] font-semibold uppercase tracking-[0.1em] text-[10px] hover:bg-ink transition-colors"
-              >
-                <Shield className="w-3 h-3" />
-                <span>Admin Panel</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Main Split Editorial Bar */}
       <div className="bg-blush/95 backdrop-blur-md border-b border-line">

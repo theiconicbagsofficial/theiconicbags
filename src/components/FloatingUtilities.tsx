@@ -45,11 +45,11 @@ export function FloatingUtilities() {
                   "default"
                 )
               }
-              aria-label="WhatsApp stylist chat (Sample preview)"
+              aria-label="WhatsApp concierge"
               className="inline-flex items-center justify-center gap-2 w-11 h-11 sm:w-auto sm:px-4 sm:py-2.5 bg-berry text-blush border border-rose/40 shadow-md rounded-[2px] text-xs font-semibold hover:bg-ink transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
-              <span className="hidden sm:inline">WhatsApp (Sample)</span>
+              <span className="hidden sm:inline">WhatsApp Us</span>
             </button>
           ) : (
             <a

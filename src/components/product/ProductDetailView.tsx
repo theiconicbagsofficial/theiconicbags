@@ -387,9 +387,7 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
                 className="w-full min-h-[42px] border border-line bg-cream/70 hover:bg-cream text-ink text-xs font-medium rounded-[2px] inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <MessageCircle className="w-4 h-4 text-berry" />
-                <span>
-                  Enquire on WhatsApp{settings.isPreviewSampleContact ? " (Sample)" : ""}
-                </span>
+                <span>Enquire on WhatsApp</span>
               </button>
             )}
           </div>
