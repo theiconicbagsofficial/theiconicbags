@@ -29,7 +29,7 @@ export const SAMPLE_STUDIO_IMAGES: { label: string; url: string }[] = [
 export const MOCK_SETTINGS: SiteSettings = {
   businessName: "The Iconic Bags",
   tagline: "Architectural silhouettes crafted for modern wardrobes.",
-  announcementText: "Free Shipping on Every Order Across India",
+  announcementText: "Cash on delivery available shipping extra",
   contactEmail: "hello@theiconicbags.example",
   ownerEmail: "owner@theiconicbags.example",
   contactPhone: "+91 90000 00000",
@@ -38,7 +38,7 @@ export const MOCK_SETTINGS: SiteSettings = {
   state: "India",
   instagramUrl: "https://www.instagram.com/theiconicbags05/",
   instagramHandle: "@theiconicbags05",
-  freeShippingLabel: "Free Shipping on Every Order",
+  freeShippingLabel: "Cash on delivery available shipping extra",
   isPreviewSampleContact: true,
 };
 
@@ -48,8 +48,8 @@ export const MOCK_BANNERS: HeroBanner[] = [
     eyebrow: "Festive Edit · Crystal Carry",
     title: "Faceted Radiance for Celebrations.",
     subtitle:
-      "Hand-embellished geometric evening clutches caught in warm metallic chainwork and prism detail. Complimentary shipping across India.",
-    ctaLabel: "Shop Evening Clutches",
+      "Hand-embellished geometric party clutches caught in warm metallic chainwork and prism detail.",
+    ctaLabel: "Shop Party Clutches",
     ctaHref: "/shop?category=evening-clutches",
     imageUrl: "/images/banners/banner-1.jpg",
     displayOrder: 1,

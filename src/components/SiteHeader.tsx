@@ -87,7 +87,7 @@ export function SiteHeader() {
             |
           </span>
           <span className="hidden sm:inline text-muted font-medium">
-            Handcrafted Silhouettes · Prepaid Checkout
+            Handcrafted Silhouettes
           </span>
         </div>
       </div>
