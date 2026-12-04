@@ -134,8 +134,8 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
     },
     {
       id: "care",
-      title: "Care & Complimentary Shipping",
-      content: `${product.careInstructions} Complimentary shipping across India on every order with tracking details emailed upon dispatch.`,
+      title: "Care & Shipping",
+      content: `${product.careInstructions} Dispatched in 2–3 working days across India with pincode-wise shipping charges (Cash on Delivery available with ₹100 additional).`,
     },
   ];
 
@@ -304,7 +304,7 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
 
           {/* Quantity + Action Buttons */}
           <div className="space-y-3 pt-1">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center justify-between gap-3">
               <div className="inline-flex items-center border border-line bg-blush rounded-[2px]">
                 <button
                   type="button"
@@ -333,38 +333,39 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
 
               <button
                 type="button"
-                disabled={outOfStock}
-                onClick={() =>
-                  activeVariant && addToCart(product, activeVariant.id, quantity, true)
-                }
-                className={`flex-1 min-h-[46px] px-5 text-xs font-semibold uppercase tracking-[0.16em] rounded-[2px] inline-flex items-center justify-center gap-2 transition-colors ${
-                  outOfStock
-                    ? "bg-cream text-muted border border-line cursor-not-allowed"
-                    : "bg-berry text-blush hover:bg-ink"
-                }`}
-              >
-                <ShoppingBag className="w-4 h-4" />
-                <span>{outOfStock ? "Sold Out" : "Add to Bag"}</span>
-              </button>
-
-              <button
-                type="button"
                 onClick={() => toggleFavourite(product.id, product.name)}
                 aria-label={saved ? "Remove from favourites" : "Save to favourites"}
                 aria-pressed={saved}
-                className="w-11 h-11 border border-line bg-blush hover:border-berry inline-flex items-center justify-center rounded-[2px] shrink-0"
+                className="h-11 px-4 border border-line bg-blush hover:border-berry inline-flex items-center justify-center gap-2 rounded-[2px] text-xs font-semibold uppercase tracking-[0.12em] text-ink shrink-0 transition-colors"
               >
                 <Heart
                   className={`w-4 h-4 ${saved ? "fill-berry text-berry" : "text-ink"}`}
                 />
+                <span>{saved ? "Saved" : "Save"}</span>
               </button>
             </div>
 
             <button
               type="button"
               disabled={outOfStock}
+              onClick={() =>
+                activeVariant && addToCart(product, activeVariant.id, quantity, true)
+              }
+              className={`w-full min-h-[54px] px-6 text-sm font-semibold uppercase tracking-[0.18em] rounded-[2px] inline-flex items-center justify-center gap-2.5 shadow-sm transition-colors ${
+                outOfStock
+                  ? "bg-cream text-muted border border-line cursor-not-allowed"
+                  : "bg-berry text-blush hover:bg-ink"
+              }`}
+            >
+              <ShoppingBag className="w-4 h-4 shrink-0" />
+              <span>{outOfStock ? "Sold Out" : "Add to Bag"}</span>
+            </button>
+
+            <button
+              type="button"
+              disabled={outOfStock}
               onClick={handleBuyNow}
-              className="w-full min-h-[46px] border border-berry bg-blush text-ink hover:bg-cream disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold uppercase tracking-[0.18em] rounded-[2px] transition-colors"
+              className="w-full min-h-[48px] border border-berry bg-blush text-ink hover:bg-cream disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold uppercase tracking-[0.18em] rounded-[2px] transition-colors"
             >
               Buy Now
             </button>
