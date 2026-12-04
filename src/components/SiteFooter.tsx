@@ -6,12 +6,18 @@ import { Logo } from "@/components/Logo";
 import { useStore } from "@/components/StoreProvider";
 import { InstagramIcon } from "@/components/ui/Primitives";
 
-const FOOTER_REELS = [
+const FOOTER_REELS: {
+  id: string;
+  src: string;
+  label: string;
+  mobileOnly?: boolean;
+}[] = [
   { id: "v1", src: "/videos/v1.mp4", label: "Showcase Reel 1" },
   { id: "v2", src: "/videos/v2.mp4", label: "Showcase Reel 2" },
   { id: "v3", src: "/videos/v3.mp4", label: "Showcase Reel 3" },
   { id: "v4", src: "/videos/v4.mp4", label: "Showcase Reel 4" },
   { id: "v5", src: "/videos/v5.mp4", label: "Showcase Reel 5" },
+  { id: "v6", src: "/videos/v6.mp4", label: "Showcase Reel 6", mobileOnly: true },
 ];
 
 export function SiteFooter() {
@@ -56,7 +62,9 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${reel.label} on Instagram ${settings.instagramHandle}`}
-                className="group relative aspect-[3/4] overflow-hidden border border-line bg-ink rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-berry"
+                className={`${
+                  reel.mobileOnly ? "md:hidden " : ""
+                }group relative aspect-[3/4] overflow-hidden border border-line bg-ink rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-berry`}
               >
                 <video
                   src={reel.src}
