@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Manrope } from "next/font/google";
-import { CartDrawer } from "@/components/CartDrawer";
-import { FloatingUtilities } from "@/components/FloatingUtilities";
-import { MobileBottomNav } from "@/components/MobileBottomNav";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { AppShell } from "@/components/AppShell";
 import { StoreProvider } from "@/components/StoreProvider";
 import "./globals.css";
 
@@ -44,17 +40,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-palette="warm-neutrals"
+      data-palette="sage-cream"
       className={`${fraunces.variable} ${manrope.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-blush text-ink font-sans antialiased">
+      <body className="min-h-screen bg-blush text-ink font-sans antialiased">
         <StoreProvider>
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
-          <CartDrawer />
-          <MobileBottomNav />
-          <FloatingUtilities />
+          <AppShell>{children}</AppShell>
         </StoreProvider>
       </body>
     </html>

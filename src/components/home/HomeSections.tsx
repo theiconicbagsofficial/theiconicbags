@@ -7,11 +7,9 @@ import React, { useMemo, useState } from "react";
 import { ProductCard } from "@/components/ProductCard";
 import { useStore } from "@/components/StoreProvider";
 import { SectionHeader } from "@/components/ui/Primitives";
-import { getActiveCategories } from "@/lib/services/storefront";
 
 export function ShopByStyleSection() {
-  const categories = useMemo(() => getActiveCategories(), []);
-  const { products } = useStore();
+  const { products, categories } = useStore();
 
   const [leadCategory, ...otherCategories] = categories;
 

@@ -7,11 +7,9 @@ import { useMemo } from "react";
 import { Logo } from "@/components/Logo";
 import { useStore } from "@/components/StoreProvider";
 import { InstagramIcon } from "@/components/ui/Primitives";
-import { getActiveCategories } from "@/lib/services/storefront";
 
 export function SiteFooter() {
-  const { settings, products } = useStore();
-  const categories = useMemo(() => getActiveCategories(), []);
+  const { settings, products, categories } = useStore();
 
   const instagramStrip = useMemo(() => {
     const best = products.filter((p) => p.isBestseller);

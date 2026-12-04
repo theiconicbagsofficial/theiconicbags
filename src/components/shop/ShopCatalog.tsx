@@ -7,7 +7,6 @@ import { ProductCard } from "@/components/ProductCard";
 import { useStore } from "@/components/StoreProvider";
 import {
   filterProducts,
-  getActiveCategories,
   getAllUniqueColorNames,
 } from "@/lib/services/storefront";
 import type { ShopFilterParams } from "@/lib/types";
@@ -25,9 +24,8 @@ export function ShopCatalog() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const { products } = useStore();
+  const { products, categories } = useStore();
 
-  const categories = useMemo(() => getActiveCategories(), []);
   const allColors = useMemo(() => getAllUniqueColorNames(products), [products]);
 
   const category = searchParams.get("category") ?? "all";

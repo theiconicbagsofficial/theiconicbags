@@ -4,9 +4,13 @@ import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useStore } from "@/components/StoreProvider";
 import type { HeroBanner } from "@/lib/types";
 
-export function HeroSlider({ banners }: { banners: HeroBanner[] }) {
+export function HeroSlider({ banners: initialBanners }: { banners: HeroBanner[] }) {
+  const { banners: storeBanners, hydrated } = useStore();
+  const banners = hydrated ? storeBanners : initialBanners;
+
   const [activeIdx, setActiveIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const [prefersReduced, setPrefersReduced] = useState(false);
@@ -21,6 +25,12 @@ export function HeroSlider({ banners }: { banners: HeroBanner[] }) {
   }, []);
 
   const total = banners.length;
+
+  useEffect(() => {
+    if (activeIdx >= total && total > 0) {
+      setActiveIdx(0);
+    }
+  }, [activeIdx, total]);
 
   const goNext = useCallback(() => {
     setActiveIdx((i) => (i + 1) % total);

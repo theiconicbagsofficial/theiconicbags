@@ -252,12 +252,12 @@ export default function CheckoutPage() {
       {/* Stepper Indicator */}
       <ol
         aria-label="Checkout steps"
-        className="grid grid-cols-3 gap-2 sm:gap-4 mb-8"
+        className="grid grid-cols-3 gap-1.5 sm:gap-4 mb-8"
       >
         {[
-          { num: 1 as CheckoutStep, title: "Contact & Code" },
-          { num: 2 as CheckoutStep, title: "Delivery Address" },
-          { num: 3 as CheckoutStep, title: "Preview Payment" },
+          { num: 1 as CheckoutStep, shortTitle: "Contact", title: "Contact & Code" },
+          { num: 2 as CheckoutStep, shortTitle: "Address", title: "Delivery Address" },
+          { num: 3 as CheckoutStep, shortTitle: "Payment", title: "Preview Payment" },
         ].map((s) => {
           const active = step === s.num;
           const done = step > s.num;
@@ -267,7 +267,7 @@ export default function CheckoutPage() {
                 type="button"
                 disabled={s.num > step}
                 onClick={() => s.num <= step && setStep(s.num)}
-                className={`w-full p-3 sm:p-4 border rounded-[2px] text-left flex items-center gap-2.5 transition-colors ${
+                className={`w-full px-2 py-2.5 sm:p-4 border rounded-[2px] text-left flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2.5 transition-colors ${
                   active
                     ? "bg-berry text-blush border-berry"
                     : done
@@ -276,7 +276,7 @@ export default function CheckoutPage() {
                 }`}
               >
                 <span
-                  className={`w-6 h-6 rounded-full text-xs font-bold inline-flex items-center justify-center shrink-0 ${
+                  className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full text-[11px] sm:text-xs font-bold inline-flex items-center justify-center shrink-0 ${
                     active
                       ? "bg-blush text-berry"
                       : done
@@ -284,9 +284,12 @@ export default function CheckoutPage() {
                       : "bg-cream text-muted border border-line"
                   }`}
                 >
-                  {done ? <Check className="w-3.5 h-3.5" /> : s.num}
+                  {done ? <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> : s.num}
                 </span>
-                <span className="text-xs font-semibold uppercase tracking-[0.1em] truncate">
+                <span className="sm:hidden text-[11px] font-semibold uppercase tracking-[0.04em] whitespace-nowrap">
+                  {s.shortTitle}
+                </span>
+                <span className="hidden sm:inline text-xs font-semibold uppercase tracking-[0.1em]">
                   {s.title}
                 </span>
               </button>

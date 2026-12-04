@@ -29,7 +29,6 @@ export const PALETTE_OPTIONS: PaletteOption[] = [
     id: "warm-neutrals",
     number: 1,
     name: "Warm Beige",
-    isDefault: true,
     tokens: {
       blush: "#FAF6EE",
       cream: "#EFE4D2",
@@ -78,6 +77,7 @@ export const PALETTE_OPTIONS: PaletteOption[] = [
     id: "sage-cream",
     number: 4,
     name: "Sage & Cream",
+    isDefault: true,
     tokens: {
       blush: "#FAF8F1",
       cream: "#EEF1E6",
@@ -124,4 +124,4 @@ export const PALETTE_OPTIONS: PaletteOption[] = [
   },
 ];
 
-export const DEFAULT_PALETTE_ID: PaletteId = "warm-neutrals";
+export const DEFAULT_PALETTE_ID: PaletteId = "sage-cream";
