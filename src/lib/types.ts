@@ -163,6 +163,7 @@ export interface SiteSettings {
   businessName: string;
   tagline: string;
   announcementText: string;
+  contactPerson?: string;
   contactEmail: string;
   ownerEmail?: string;
   contactPhone: string;

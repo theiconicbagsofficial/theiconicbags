@@ -12,6 +12,7 @@ export default function AdminSettingsPage() {
   const [businessName, setBusinessName] = useState(settings.businessName);
   const [tagline, setTagline] = useState(settings.tagline);
   const [announcementText, setAnnouncementText] = useState(settings.announcementText);
+  const [contactPerson, setContactPerson] = useState(settings.contactPerson ?? "");
   const [contactEmail, setContactEmail] = useState(settings.contactEmail);
   const [ownerEmail, setOwnerEmail] = useState(settings.ownerEmail ?? "");
   const [contactPhone, setContactPhone] = useState(settings.contactPhone);
@@ -28,6 +29,7 @@ export default function AdminSettingsPage() {
     setBusinessName(settings.businessName);
     setTagline(settings.tagline);
     setAnnouncementText(settings.announcementText);
+    setContactPerson(settings.contactPerson ?? "");
     setContactEmail(settings.contactEmail);
     setOwnerEmail(settings.ownerEmail ?? "");
     setContactPhone(settings.contactPhone);
@@ -51,6 +53,7 @@ export default function AdminSettingsPage() {
       businessName: businessName.trim() || "The Iconic Bags",
       tagline: tagline.trim(),
       announcementText: announcementText.trim(),
+      contactPerson: contactPerson.trim(),
       contactEmail: contactEmail.trim(),
       ownerEmail: ownerEmail.trim(),
       contactPhone: contactPhone.trim(),
@@ -179,13 +182,26 @@ export default function AdminSettingsPage() {
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
+                Contact Person
+              </label>
+              <input
+                type="text"
+                value={contactPerson}
+                onChange={(e) => setContactPerson(e.target.value)}
+                placeholder="Primary support contact name"
+                className="w-full h-11 px-3.5 bg-blush border border-line text-sm rounded-[2px]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5">
                 Public Contact Email
               </label>
               <input
                 type="email"
                 value={contactEmail}
                 onChange={(e) => setContactEmail(e.target.value)}
-                placeholder="Leave blank until client supplies official email"
+                placeholder="Official customer support email"
                 className="w-full h-11 px-3.5 bg-blush border border-line text-sm rounded-[2px]"
               />
             </div>

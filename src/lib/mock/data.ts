@@ -30,16 +30,17 @@ export const MOCK_SETTINGS: SiteSettings = {
   businessName: "The Iconic Bags",
   tagline: "Architectural silhouettes crafted for modern wardrobes.",
   announcementText: "Cash on delivery available (100 Rs) shipping extra",
-  contactEmail: "hello@theiconicbags.example",
-  ownerEmail: "owner@theiconicbags.example",
-  contactPhone: "+91 90000 00000",
-  whatsappNumbers: ["919000000000"],
-  address: "Atelier Address Pending Client Confirmation",
+  contactPerson: "Neetika Agarwal",
+  contactEmail: "theiconicbags50@gmail.com",
+  ownerEmail: "theiconicbags50@gmail.com",
+  contactPhone: "7302403748",
+  whatsappNumbers: ["917302403748"],
+  address: "",
   state: "India",
   instagramUrl: "https://www.instagram.com/theiconicbags05/",
   instagramHandle: "@theiconicbags05",
   freeShippingLabel: "Cash on delivery available (100 Rs) shipping extra",
-  isPreviewSampleContact: true,
+  isPreviewSampleContact: false,
 };
 
 export const MOCK_BANNERS: HeroBanner[] = [

@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { CheckCircle2, Mail, MapPin, MessageCircle, Phone, User } from "lucide-react";
 import React, { useState } from "react";
 import { useStore } from "@/components/StoreProvider";
 import { InstagramIcon, SectionHeader } from "@/components/ui/Primitives";
@@ -45,11 +45,23 @@ export default function ContactPage() {
             <p className="text-xs text-muted mt-1">
               {settings.isPreviewSampleContact
                 ? "Sample placeholder details shown until client confirms final business contact details."
-                : "Customer support and order assistance."}
+                : "Customer support, styling queries, and order assistance."}
             </p>
           </div>
 
           <div className="space-y-4 text-sm">
+            {settings.contactPerson && (
+              <div className="flex items-start gap-3">
+                <User className="w-4 h-4 text-berry shrink-0 mt-1" />
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+                    Contact Person
+                  </p>
+                  <p className="text-ink font-medium">{settings.contactPerson}</p>
+                </div>
+              </div>
+            )}
+
             {settings.contactEmail && (
               <div className="flex items-start gap-3">
                 <Mail className="w-4 h-4 text-berry shrink-0 mt-1" />
@@ -57,10 +69,13 @@ export default function ContactPage() {
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
                     Email
                   </p>
-                  <p className="text-ink">
+                  <a
+                    href={`mailto:${settings.contactEmail}`}
+                    className="text-ink hover:text-berry underline underline-offset-4 break-all"
+                  >
                     {settings.contactEmail}
-                    {settings.isPreviewSampleContact ? " (Sample)" : ""}
-                  </p>
+                  </a>
+                  {settings.isPreviewSampleContact ? " (Sample)" : ""}
                 </div>
               </div>
             )}
@@ -70,12 +85,15 @@ export default function ContactPage() {
                 <Phone className="w-4 h-4 text-berry shrink-0 mt-1" />
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
-                    Phone
+                    Phone / WhatsApp
                   </p>
-                  <p className="text-ink">
+                  <a
+                    href={`tel:${settings.contactPhone.replace(/[^0-9+]/g, "")}`}
+                    className="text-ink hover:text-berry tabular-nums"
+                  >
                     {settings.contactPhone}
-                    {settings.isPreviewSampleContact ? " (Sample)" : ""}
-                  </p>
+                  </a>
+                  {settings.isPreviewSampleContact ? " (Sample)" : ""}
                 </div>
               </div>
             )}
@@ -116,7 +134,7 @@ export default function ContactPage() {
               onClick={() =>
                 settings.isPreviewSampleContact
                   ? showToast(
-                      "Sample WhatsApp preview (+91 90000 00000). Real client WhatsApp connects in Settings."
+                      "Sample WhatsApp preview. Real client WhatsApp connects in Settings."
                     )
                   : window.open(
                       `https://wa.me/${primaryWhatsApp.replace(/[^0-9]/g, "")}`,

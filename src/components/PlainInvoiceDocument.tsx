@@ -51,7 +51,9 @@ export function PlainInvoiceDocument({
             <p className="text-sm font-semibold text-[#141210] pt-1">
               {settings.businessName}
             </p>
-            <p className="text-xs text-[#5E584F]">{settings.address}</p>
+            {settings.address && (
+              <p className="text-xs text-[#5E584F]">{settings.address}</p>
+            )}
             <p className="text-xs text-[#5E584F]">
               Email: {settings.contactEmail} · Phone: {settings.contactPhone}
               {settings.isPreviewSampleContact ? " (Sample Placeholder)" : ""}

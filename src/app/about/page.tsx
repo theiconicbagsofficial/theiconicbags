@@ -5,16 +5,16 @@ import { SectionHeader } from "@/components/ui/Primitives";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Discover the craft values and quiet-luxury silhouette focus of The Iconic Bags.",
+    "The Iconic Bags is a home grown brand offering unique and designer bags at affordable pricing.",
 };
 
 export default function AboutPage() {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-12">
       <SectionHeader
-        eyebrow="The Brand"
+        eyebrow="Our Story"
         title="About The Iconic Bags"
-        description="Architectural everyday carryalls and occasion handbags curated by The Iconic Bags."
+        description="Home-grown spirit, designer sensibilities, and distinctive handbags curated for every mood and moment."
       />
 
       <div className="bg-elevated border border-line rounded-[2px] p-6 sm:p-10 space-y-6">
@@ -24,39 +24,50 @@ export default function AboutPage() {
         </p>
         <div className="space-y-4 text-sm sm:text-base text-muted leading-relaxed">
           <p>
-            The brand provides wide range of Designer and unique Bags at
-            affordable pricing.
+            Born out of curiosity, a love for styling, and an eye for memorable
+            details, every silhouette in our collection is chosen to feel special
+            the moment it rests on your shoulder or in your hand.
           </p>
           <p>
-            Curated across structured totes, daily crossbodies, crescent
-            shoulder bags, top-handle silhouettes, and party clutches for real
-            everyday style.
+            The brand provides wide range of Designer and unique Bags at
+            affordable pricing — bringing together structured everyday totes,
+            sculpted crescent shoulder bags, hands-free crossbodies, velvet
+            potlis, and statement party clutches that elevate both minimal day
+            looks and festive evenings.
+          </p>
+          <p>
+            From delicate stone-work and pearl tassels to clean architectural
+            staples, our mission is simple: help you carry something expressive,
+            practical, and unmistakably you — without compromise.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-line">
           <div className="p-4 bg-blush border border-line rounded-[2px] space-y-1">
             <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-berry">
-              Free Shipping
+              Unique Silhouettes
             </h2>
             <p className="text-xs text-muted leading-relaxed">
-              Complimentary shipping across serviceable Indian pincodes on every order.
+              Hand-picked festive clutches, embellished potlis, and clean
+              everyday staples you will not find everywhere.
             </p>
           </div>
           <div className="p-4 bg-blush border border-line rounded-[2px] space-y-1">
             <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-berry">
-              Prepaid Security
+              Affordable Luxury
             </h2>
             <p className="text-xs text-muted leading-relaxed">
-              Direct online payments processed securely via Razorpay with instant confirmation.
+              Designer aesthetics, structured finishes, and elevated hardware at
+              honest, approachable prices.
             </p>
           </div>
           <div className="p-4 bg-blush border border-line rounded-[2px] space-y-1">
             <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-berry">
-              Thoughtful Proportions
+              Personal Care
             </h2>
             <p className="text-xs text-muted leading-relaxed">
-              Every silhouette is detailed with interior compartments and versatile straps.
+              Direct guidance on shade pairings, dimensions, and order tracking
+              over WhatsApp and email.
             </p>
           </div>
         </div>
@@ -72,7 +83,7 @@ export default function AboutPage() {
             href="/contact"
             className="min-h-[44px] px-6 border border-line bg-blush text-ink text-xs font-semibold uppercase tracking-[0.16em] rounded-[2px] inline-flex items-center hover:border-berry transition-colors"
           >
-            Contact Atelier
+            Contact Us
           </Link>
         </div>
       </div>

@@ -43,11 +43,43 @@ export default function TermsPage() {
           </p>
         </section>
 
-        <section className="space-y-2">
-          <h2 className="font-serif text-xl text-ink">4. Contact</h2>
+        <section className="space-y-2 border-l-2 border-berry pl-4 bg-cream/60 py-3 pr-3 rounded-r-[2px]">
+          <h2 className="font-serif text-xl text-ink">
+            4. Parcel Opening Video &amp; Claims
+          </h2>
+          <p className="font-medium text-ink">
+            A mandatory 360 degree opening video of the parcel is a must for any
+            claim related issues clearly showcasing the shipping label.
+          </p>
           <p>
-            Final business legal address and proprietor contact disclosures will
-            be populated upon client sign-off. Reach out anytime through{" "}
+            The video must be continuous and unedited from the unopened, sealed
+            package through complete inspection of the handbag. Without this
+            360-degree opening video showing the intact shipping label clearly,
+            claims regarding transit damage, incorrect items, or missing
+            pieces cannot be processed.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="font-serif text-xl text-ink">5. Contact</h2>
+          <p>
+            For order assistance or claim queries, please reach{" "}
+            <strong className="font-semibold text-ink">Neetika Agarwal</strong>{" "}
+            at{" "}
+            <a
+              href="mailto:theiconicbags50@gmail.com"
+              className="text-berry underline underline-offset-4"
+            >
+              theiconicbags50@gmail.com
+            </a>{" "}
+            or{" "}
+            <a
+              href="tel:7302403748"
+              className="text-berry underline underline-offset-4 tabular-nums"
+            >
+              7302403748
+            </a>
+            , or message us via{" "}
             <Link href="/contact" className="text-berry underline underline-offset-4">
               Contact Us
             </Link>
