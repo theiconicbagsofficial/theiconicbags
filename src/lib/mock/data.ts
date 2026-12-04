@@ -1,18 +1,36 @@
 import type {
   Category,
+  ContactMessageRecord,
   CustomerProfile,
   HeroBanner,
+  NewsletterRecord,
   Order,
   Product,
   ProductReview,
   SiteSettings,
 } from "@/lib/types";
 
+export const SAMPLE_STUDIO_IMAGES: { label: string; url: string }[] = [
+  { label: "Navy Work Tote", url: "/images/sample/tote-navy.jpg" },
+  { label: "Ivory Structured Tote", url: "/images/sample/tote-ivory.jpg" },
+  { label: "Cognac Crossbody", url: "/images/sample/crossbody-cognac.jpg" },
+  { label: "Obsidian Crossbody", url: "/images/sample/crossbody-obsidian.jpg" },
+  { label: "Muted Sage Hobo", url: "/images/sample/hobo-sage.jpg" },
+  { label: "Terracotta Bucket", url: "/images/sample/bucket-terracotta.jpg" },
+  { label: "Espresso Top-Handle", url: "/images/sample/tophandle-espresso.jpg" },
+  { label: "Burgundy Satchel", url: "/images/sample/satchel-burgundy.jpg" },
+  { label: "Pearl Ivory Clutch", url: "/images/sample/clutch-ivory.jpg" },
+  { label: "Hero Tote Editorial", url: "/images/sample/hero-tote.jpg" },
+  { label: "Hero Crossbody Editorial", url: "/images/sample/hero-crossbody.jpg" },
+  { label: "Hero Clutch Editorial", url: "/images/sample/hero-clutch.jpg" },
+];
+
 export const MOCK_SETTINGS: SiteSettings = {
   businessName: "The Iconic Bags",
   tagline: "Architectural silhouettes crafted for modern wardrobes.",
   announcementText: "Free Shipping on Every Order Across India",
   contactEmail: "hello@theiconicbags.example",
+  ownerEmail: "owner@theiconicbags.example",
   contactPhone: "+91 90000 00000",
   whatsappNumbers: ["919000000000"],
   address: "Atelier Address Pending Client Confirmation",
@@ -979,3 +997,52 @@ export const MOCK_ORDERS: Order[] = [
     ],
   },
 ];
+
+export const MOCK_CONTACT_MESSAGES: ContactMessageRecord[] = [
+  {
+    id: "msg-1",
+    name: "Riya Kapoor (Sample)",
+    email: "riya.sample@theiconicbags.example",
+    phone: "9810000001",
+    subject: "Celeste Structured Work Tote laptop fit",
+    message:
+      "Hello, does the Celeste Tote accommodate a 14-inch slim ultrabook along with a charger pouch?",
+    createdAt: "2026-12-01T11:30:00.000Z",
+    status: "NEW",
+  },
+  {
+    id: "msg-2",
+    name: "Meera Nair (Sample)",
+    email: "meera.sample@theiconicbags.example",
+    phone: "9810000002",
+    subject: "Delivery timeline to Bengaluru 560001",
+    message:
+      "Need an Evening Clutch for next weekend. Could you confirm approximate dispatch lead time?",
+    createdAt: "2026-11-28T15:10:00.000Z",
+    status: "RESOLVED",
+  },
+];
+
+export const MOCK_NEWSLETTER: NewsletterRecord[] = [
+  {
+    id: "sub-1",
+    email: "demo@theiconicbags.example",
+    createdAt: "2026-11-05T10:00:00.000Z",
+  },
+  {
+    id: "sub-2",
+    email: "atelier.guest@theiconicbags.example",
+    createdAt: "2026-11-14T16:40:00.000Z",
+  },
+  {
+    id: "sub-3",
+    email: "ananya.sample@theiconicbags.example",
+    createdAt: "2026-11-24T09:20:00.000Z",
+  },
+  {
+    id: "sub-4",
+    email: "kritika.sample@theiconicbags.example",
+    createdAt: "2026-12-02T14:05:00.000Z",
+  },
+];
+

@@ -13,34 +13,46 @@ import { IS_UI_PREVIEW } from "@/lib/preview";
 import {
   createPreviewOrder,
   getAllProducts,
+  getInitialBanners,
+  getInitialCategories,
   getInitialDemoCustomer,
+  getInitialMessages,
+  getInitialNewsletter,
   getInitialOrders,
   getInitialReviews,
-  getStoreSettings,
+  getInitialSettings,
   submitPreviewContactMessage,
   submitPreviewNewsletter,
 } from "@/lib/services/storefront";
 import type {
   Address,
+  AdminUser,
   CartItem,
+  Category,
   ContactMessageInput,
   ContactMessageRecord,
   CustomerProfile,
+  HeroBanner,
   NewsletterRecord,
   Order,
   OrderItem,
+  OrderStatus,
   Product,
   ProductReview,
   SiteSettings,
 } from "@/lib/types";
 
-const STORAGE_KEY = "tib_preview_state_v2";
+const STORAGE_KEY = "tib_preview_state_v3";
 
 interface PersistedState {
   palette: PaletteId;
+  settings: SiteSettings;
+  categories: Category[];
+  banners: HeroBanner[];
   cart: CartItem[];
   favourites: string[];
   customer: CustomerProfile | null;
+  adminUser: AdminUser | null;
   orders: Order[];
   products: Product[];
   reviews: ProductReview[];
@@ -61,14 +73,22 @@ interface StoreContextValue {
   palette: PaletteId;
   setPalette: (id: PaletteId) => void;
   products: Product[];
+  allProducts: Product[];
+  categories: Category[];
+  allCategories: Category[];
+  banners: HeroBanner[];
+  allBanners: HeroBanner[];
   cart: CartItem[];
   cartCount: number;
   cartSubtotal: number;
   cartMrpTotal: number;
   favourites: string[];
   customer: CustomerProfile | null;
+  adminUser: AdminUser | null;
   orders: Order[];
   reviews: ProductReview[];
+  newsletter: NewsletterRecord[];
+  contactMessages: ContactMessageRecord[];
   isCartOpen: boolean;
   setIsCartOpen: (open: boolean) => void;
   isSearchOpen: boolean;
@@ -112,6 +132,34 @@ interface StoreContextValue {
   }) => boolean;
   subscribeNewsletter: (email: string) => { ok: boolean; duplicate: boolean };
   sendContactMessage: (input: ContactMessageInput) => ContactMessageRecord;
+  loginAdmin: (email?: string) => void;
+  logoutAdmin: () => void;
+  saveProduct: (product: Product) => void;
+  toggleProductActive: (productId: string) => void;
+  deleteProduct: (productId: string) => void;
+  saveCategory: (category: Category) => void;
+  toggleCategoryActive: (categoryId: string) => void;
+  saveBanner: (banner: HeroBanner) => void;
+  toggleBannerActive: (bannerId: string) => void;
+  deleteBanner: (bannerId: string) => void;
+  updateSiteSettings: (nextSettings: SiteSettings) => void;
+  updateOrderStatus: (
+    orderId: string,
+    status: OrderStatus,
+    opts?: { courierName?: string; trackingNumber?: string; note?: string }
+  ) => void;
+  bulkMarkPacking: (orderIds: string[]) => number;
+  updateOrderDetails: (
+    orderId: string,
+    patch: {
+      customerName: string;
+      customerEmail: string;
+      customerPhone: string;
+      shippingAddress: Order["shippingAddress"];
+      adminNotes?: string;
+    }
+  ) => void;
+  toggleMessageResolved: (messageId: string) => void;
   resetSampleData: () => void;
 }
 
@@ -120,14 +168,18 @@ const StoreContext = createContext<StoreContextValue | null>(null);
 function buildInitialState(): PersistedState {
   return {
     palette: DEFAULT_PALETTE_ID,
+    settings: getInitialSettings(),
+    categories: getInitialCategories(),
+    banners: getInitialBanners(),
     cart: [],
     favourites: [],
     customer: null,
+    adminUser: null,
     orders: getInitialOrders(),
     products: getAllProducts(),
     reviews: getInitialReviews(),
-    newsletter: [],
-    contactMessages: [],
+    newsletter: getInitialNewsletter(),
+    contactMessages: getInitialMessages(),
   };
 }
 
@@ -138,8 +190,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
 
-  const settings = useMemo(() => getStoreSettings(), []);
-
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -148,11 +198,25 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         setState((prev) => ({
           ...prev,
           palette: parsed.palette ?? prev.palette,
+          settings: parsed.settings ?? prev.settings,
+          categories:
+            Array.isArray(parsed.categories) && parsed.categories.length > 0
+              ? parsed.categories
+              : prev.categories,
+          banners:
+            Array.isArray(parsed.banners) && parsed.banners.length > 0
+              ? parsed.banners
+              : prev.banners,
           cart: Array.isArray(parsed.cart) ? parsed.cart : prev.cart,
           favourites: Array.isArray(parsed.favourites) ? parsed.favourites : prev.favourites,
           customer: parsed.customer !== undefined ? parsed.customer : prev.customer,
-          orders: Array.isArray(parsed.orders) && parsed.orders.length > 0 ? parsed.orders : prev.orders,
-          products: Array.isArray(parsed.products) && parsed.products.length > 0 ? parsed.products : prev.products,
+          adminUser: parsed.adminUser !== undefined ? parsed.adminUser : prev.adminUser,
+          orders:
+            Array.isArray(parsed.orders) && parsed.orders.length > 0 ? parsed.orders : prev.orders,
+          products:
+            Array.isArray(parsed.products) && parsed.products.length > 0
+              ? parsed.products
+              : prev.products,
           reviews: Array.isArray(parsed.reviews) ? parsed.reviews : prev.reviews,
           newsletter: Array.isArray(parsed.newsletter) ? parsed.newsletter : prev.newsletter,
           contactMessages: Array.isArray(parsed.contactMessages)
@@ -670,15 +734,347 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [showToast]
   );
 
+  const loginAdmin = useCallback(
+    (email?: string) => {
+      const cleanEmail = (email ?? "admin@theiconicbags.example").trim() || "admin@theiconicbags.example";
+      setState((prev) => ({
+        ...prev,
+        adminUser: { email: cleanEmail, name: "Tanya Agarwal (Owner Preview)" },
+      }));
+      showToast("Signed in to Admin Panel (Preview mode).", "success");
+    },
+    [showToast]
+  );
+
+  const logoutAdmin = useCallback(() => {
+    setState((prev) => ({ ...prev, adminUser: null }));
+    showToast("Signed out of Admin Panel.");
+  }, [showToast]);
+
+  const saveProduct = useCallback(
+    (product: Product) => {
+      setState((prev) => {
+        const exists = prev.products.some((p) => p.id === product.id);
+        const nextProducts = exists
+          ? prev.products.map((p) => (p.id === product.id ? product : p))
+          : [product, ...prev.products];
+        return { ...prev, products: nextProducts };
+      });
+      showToast(`Saved product "${product.name}".`, "success");
+    },
+    [showToast]
+  );
+
+  const toggleProductActive = useCallback(
+    (productId: string) => {
+      setState((prev) => ({
+        ...prev,
+        products: prev.products.map((p) =>
+          p.id === productId ? { ...p, isActive: !p.isActive } : p
+        ),
+      }));
+      showToast("Product visibility updated.", "default");
+    },
+    [showToast]
+  );
+
+  const deleteProduct = useCallback(
+    (productId: string) => {
+      setState((prev) => ({
+        ...prev,
+        products: prev.products.filter((p) => p.id !== productId),
+      }));
+      showToast("Product removed from catalog preview.", "default");
+    },
+    [showToast]
+  );
+
+  const saveCategory = useCallback(
+    (category: Category) => {
+      setState((prev) => {
+        const exists = prev.categories.some((c) => c.id === category.id);
+        const nextCategories = exists
+          ? prev.categories.map((c) => (c.id === category.id ? category : c))
+          : [...prev.categories, category];
+        // Keep matching category labels synced on existing products
+        const nextProducts = prev.products.map((p) =>
+          p.categoryId === category.id
+            ? { ...p, categoryName: category.name, categorySlug: category.slug }
+            : p
+        );
+        return { ...prev, categories: nextCategories, products: nextProducts };
+      });
+      showToast(`Saved category "${category.name}".`, "success");
+    },
+    [showToast]
+  );
+
+  const toggleCategoryActive = useCallback(
+    (categoryId: string) => {
+      setState((prev) => ({
+        ...prev,
+        categories: prev.categories.map((c) =>
+          c.id === categoryId ? { ...c, isActive: !c.isActive } : c
+        ),
+      }));
+      showToast("Category status updated.", "default");
+    },
+    [showToast]
+  );
+
+  const saveBanner = useCallback(
+    (banner: HeroBanner) => {
+      setState((prev) => {
+        const exists = prev.banners.some((b) => b.id === banner.id);
+        const nextBanners = exists
+          ? prev.banners.map((b) => (b.id === banner.id ? banner : b))
+          : [...prev.banners, banner];
+        return { ...prev, banners: nextBanners };
+      });
+      showToast(`Saved banner "${banner.title}".`, "success");
+    },
+    [showToast]
+  );
+
+  const toggleBannerActive = useCallback(
+    (bannerId: string) => {
+      setState((prev) => ({
+        ...prev,
+        banners: prev.banners.map((b) =>
+          b.id === bannerId ? { ...b, isActive: !b.isActive } : b
+        ),
+      }));
+      showToast("Banner visibility updated.", "default");
+    },
+    [showToast]
+  );
+
+  const deleteBanner = useCallback(
+    (bannerId: string) => {
+      setState((prev) => ({
+        ...prev,
+        banners: prev.banners.filter((b) => b.id !== bannerId),
+      }));
+      showToast("Banner removed.", "default");
+    },
+    [showToast]
+  );
+
+  const updateSiteSettings = useCallback(
+    (nextSettings: SiteSettings) => {
+      setState((prev) => ({ ...prev, settings: nextSettings }));
+      showToast("Store settings updated across storefront preview.", "success");
+    },
+    [showToast]
+  );
+
+  const updateOrderStatus = useCallback(
+    (
+      orderId: string,
+      status: OrderStatus,
+      opts?: { courierName?: string; trackingNumber?: string; note?: string }
+    ) => {
+      const target = state.orders.find((o) => o.id === orderId);
+      if (!target) return;
+
+      const nowIso = new Date().toISOString();
+      const shouldRestoreStock =
+        status === "CANCELLED" &&
+        target.status !== "CANCELLED" &&
+        target.paymentStatus === "PAID";
+
+      const labelMap: Record<OrderStatus, string> = {
+        PENDING: "Order marked Pending",
+        CONFIRMED: "Order confirmed by atelier",
+        PACKING: "Packed and quality-checked",
+        SHIPPED: opts?.courierName
+          ? `Dispatched via ${opts.courierName}`
+          : "Order dispatched",
+        DELIVERED: "Delivered to recipient",
+        CANCELLED: "Cancelled by admin · Full prepaid refund initiated",
+      };
+
+      setState((prev) => {
+        const nextOrders = prev.orders.map((o) => {
+          if (o.id !== orderId) return o;
+          return {
+            ...o,
+            status,
+            paymentStatus:
+              shouldRestoreStock
+                ? ("REFUNDED" as const)
+                : status === "CONFIRMED" && o.paymentStatus === "PENDING"
+                ? ("PAID" as const)
+                : o.paymentStatus,
+            refundStatus: shouldRestoreStock ? ("PROCESSED" as const) : o.refundStatus,
+            refundedAmount: shouldRestoreStock ? o.totalAmount : o.refundedAmount,
+            courierName: opts?.courierName !== undefined ? opts.courierName : o.courierName,
+            trackingNumber:
+              opts?.trackingNumber !== undefined ? opts.trackingNumber : o.trackingNumber,
+            updatedAt: nowIso,
+            statusHistory: [
+              ...o.statusHistory,
+              {
+                status,
+                label: opts?.note?.trim() || labelMap[status],
+                timestamp: nowIso,
+              },
+            ],
+          };
+        });
+
+        const nextProducts = shouldRestoreStock
+          ? prev.products.map((product) => ({
+              ...product,
+              colors: product.colors.map((color) => {
+                const item = target.items.find(
+                  (oi) => oi.productId === product.id && oi.colorId === color.id
+                );
+                return item ? { ...color, stock: color.stock + item.quantity } : color;
+              }),
+            }))
+          : prev.products;
+
+        return { ...prev, orders: nextOrders, products: nextProducts };
+      });
+      showToast(`Order ${target.orderNumber} updated to ${status}.`, "success");
+    },
+    [state.orders, showToast]
+  );
+
+  const bulkMarkPacking = useCallback(
+    (orderIds: string[]): number => {
+      if (orderIds.length === 0) return 0;
+      const nowIso = new Date().toISOString();
+      let updated = 0;
+
+      setState((prev) => ({
+        ...prev,
+        orders: prev.orders.map((o) => {
+          if (!orderIds.includes(o.id) || o.status !== "CONFIRMED") return o;
+          updated += 1;
+          return {
+            ...o,
+            status: "PACKING" as const,
+            updatedAt: nowIso,
+            statusHistory: [
+              ...o.statusHistory,
+              {
+                status: "PACKING" as const,
+                label: "Moved to Packing via bulk selection",
+                timestamp: nowIso,
+              },
+            ],
+          };
+        }),
+      }));
+      showToast(`Updated eligible confirmed orders to Packing.`, "success");
+      return updated;
+    },
+    [showToast]
+  );
+
+  const updateOrderDetails = useCallback(
+    (
+      orderId: string,
+      patch: {
+        customerName: string;
+        customerEmail: string;
+        customerPhone: string;
+        shippingAddress: Order["shippingAddress"];
+        adminNotes?: string;
+      }
+    ) => {
+      const nowIso = new Date().toISOString();
+      setState((prev) => ({
+        ...prev,
+        orders: prev.orders.map((o) =>
+          o.id === orderId
+            ? {
+                ...o,
+                customerName: patch.customerName.trim(),
+                customerEmail: patch.customerEmail.trim(),
+                customerPhone: patch.customerPhone.trim(),
+                shippingAddress: patch.shippingAddress,
+                adminNotes: patch.adminNotes,
+                updatedAt: nowIso,
+              }
+            : o
+        ),
+      }));
+      showToast("Order details & notes saved.", "success");
+    },
+    [showToast]
+  );
+
+  const toggleMessageResolved = useCallback(
+    (messageId: string) => {
+      setState((prev) => ({
+        ...prev,
+        contactMessages: prev.contactMessages.map((m) =>
+          m.id === messageId
+            ? { ...m, status: m.status === "RESOLVED" ? "NEW" : "RESOLVED" }
+            : m
+        ),
+      }));
+      showToast("Message status updated.", "default");
+    },
+    [showToast]
+  );
+
   const resetSampleData = useCallback(() => {
     try {
       window.localStorage.removeItem(STORAGE_KEY);
     } catch {
       // Ignore
     }
-    setState(buildInitialState());
+    const fresh = buildInitialState();
+    setState((prev) => ({
+      ...fresh,
+      // Keep admin session active if triggered from inside Admin panel
+      adminUser: prev.adminUser,
+    }));
     showToast("Sample data restored to default preview state.", "success");
   }, [showToast]);
+
+  const activeProducts = useMemo(
+    () =>
+      [...state.products]
+        .filter((p) => p.isActive)
+        .sort((a, b) => a.displayOrder - b.displayOrder),
+    [state.products]
+  );
+
+  const allProductsSorted = useMemo(
+    () => [...state.products].sort((a, b) => a.displayOrder - b.displayOrder),
+    [state.products]
+  );
+
+  const activeCategories = useMemo(
+    () =>
+      [...state.categories]
+        .filter((c) => c.isActive)
+        .sort((a, b) => a.displayOrder - b.displayOrder),
+    [state.categories]
+  );
+
+  const allCategoriesSorted = useMemo(
+    () => [...state.categories].sort((a, b) => a.displayOrder - b.displayOrder),
+    [state.categories]
+  );
+
+  const activeBanners = useMemo(
+    () =>
+      [...state.banners]
+        .filter((b) => b.isActive)
+        .sort((a, b) => a.displayOrder - b.displayOrder),
+    [state.banners]
+  );
+
+  const allBannersSorted = useMemo(
+    () => [...state.banners].sort((a, b) => a.displayOrder - b.displayOrder),
+    [state.banners]
+  );
 
   const cartCount = useMemo(
     () => state.cart.reduce((sum, i) => sum + i.quantity, 0),
@@ -696,18 +1092,26 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const value: StoreContextValue = {
     isPreview: IS_UI_PREVIEW,
     hydrated,
-    settings,
+    settings: state.settings,
     palette: state.palette,
     setPalette,
-    products: state.products,
+    products: activeProducts,
+    allProducts: allProductsSorted,
+    categories: activeCategories,
+    allCategories: allCategoriesSorted,
+    banners: activeBanners,
+    allBanners: allBannersSorted,
     cart: state.cart,
     cartCount,
     cartSubtotal,
     cartMrpTotal,
     favourites: state.favourites,
     customer: state.customer,
+    adminUser: state.adminUser,
     orders: state.orders,
     reviews: state.reviews,
+    newsletter: state.newsletter,
+    contactMessages: state.contactMessages,
     isCartOpen,
     setIsCartOpen,
     isSearchOpen,
@@ -735,6 +1139,21 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     submitProductReview,
     subscribeNewsletter,
     sendContactMessage,
+    loginAdmin,
+    logoutAdmin,
+    saveProduct,
+    toggleProductActive,
+    deleteProduct,
+    saveCategory,
+    toggleCategoryActive,
+    saveBanner,
+    toggleBannerActive,
+    deleteBanner,
+    updateSiteSettings,
+    updateOrderStatus,
+    bulkMarkPacking,
+    updateOrderDetails,
+    toggleMessageResolved,
     resetSampleData,
   };
 

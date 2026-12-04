@@ -146,6 +146,7 @@ export interface Order {
   paymentReference?: string;
   courierName?: string;
   trackingNumber?: string;
+  adminNotes?: string;
   subtotal: number;
   discountAmount: number;
   shippingFee: number;
@@ -163,6 +164,7 @@ export interface SiteSettings {
   tagline: string;
   announcementText: string;
   contactEmail: string;
+  ownerEmail?: string;
   contactPhone: string;
   whatsappNumbers: string[];
   address: string;
@@ -184,12 +186,18 @@ export interface ContactMessageInput {
 export interface ContactMessageRecord extends ContactMessageInput {
   id: string;
   createdAt: string;
+  status?: "NEW" | "RESOLVED";
 }
 
 export interface NewsletterRecord {
   id: string;
   email: string;
   createdAt: string;
+}
+
+export interface AdminUser {
+  email: string;
+  name: string;
 }
 
 export interface ShopFilterParams {

@@ -2,7 +2,9 @@ import { financialYearLabel } from "@/lib/format";
 import {
   MOCK_BANNERS,
   MOCK_CATEGORIES,
+  MOCK_CONTACT_MESSAGES,
   MOCK_DEMO_CUSTOMER,
+  MOCK_NEWSLETTER,
   MOCK_ORDERS,
   MOCK_PRODUCTS,
   MOCK_REVIEWS,
@@ -25,29 +27,26 @@ import type {
   SiteSettings,
 } from "@/lib/types";
 
-export function getStoreSettings(): SiteSettings {
+export function getStoreSettings(sourceSettings?: SiteSettings): SiteSettings {
+  if (sourceSettings) return sourceSettings;
   if (IS_UI_PREVIEW) {
     return MOCK_SETTINGS;
   }
   return MOCK_SETTINGS;
 }
 
-export function getHeroBanners(): HeroBanner[] {
-  if (IS_UI_PREVIEW) {
-    return MOCK_BANNERS.filter((b) => b.isActive).sort(
-      (a, b) => a.displayOrder - b.displayOrder
-    );
-  }
-  return [];
+export function getHeroBanners(sourceBanners?: HeroBanner[]): HeroBanner[] {
+  const list = sourceBanners ?? (IS_UI_PREVIEW ? MOCK_BANNERS : []);
+  return list
+    .filter((b) => b.isActive)
+    .sort((a, b) => a.displayOrder - b.displayOrder);
 }
 
-export function getActiveCategories(): Category[] {
-  if (IS_UI_PREVIEW) {
-    return MOCK_CATEGORIES.filter((c) => c.isActive).sort(
-      (a, b) => a.displayOrder - b.displayOrder
-    );
-  }
-  return [];
+export function getActiveCategories(sourceCategories?: Category[]): Category[] {
+  const list = sourceCategories ?? (IS_UI_PREVIEW ? MOCK_CATEGORIES : []);
+  return list
+    .filter((c) => c.isActive)
+    .sort((a, b) => a.displayOrder - b.displayOrder);
 }
 
 export function getAllProducts(sourceProducts?: Product[]): Product[] {
@@ -157,6 +156,26 @@ export function filterProducts(
   return list;
 }
 
+export function getInitialCategories(): Category[] {
+  return structuredClone(MOCK_CATEGORIES);
+}
+
+export function getInitialBanners(): HeroBanner[] {
+  return structuredClone(MOCK_BANNERS);
+}
+
+export function getInitialSettings(): SiteSettings {
+  return structuredClone(MOCK_SETTINGS);
+}
+
+export function getInitialMessages(): ContactMessageRecord[] {
+  return structuredClone(MOCK_CONTACT_MESSAGES);
+}
+
+export function getInitialNewsletter(): NewsletterRecord[] {
+  return structuredClone(MOCK_NEWSLETTER);
+}
+
 export function getInitialDemoCustomer(): CustomerProfile {
   return structuredClone(MOCK_DEMO_CUSTOMER);
 }
@@ -233,6 +252,7 @@ export function submitPreviewContactMessage(
     ...input,
     id: `msg-${Date.now()}`,
     createdAt: new Date().toISOString(),
+    status: "NEW",
   };
 }
 
