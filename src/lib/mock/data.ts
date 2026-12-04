@@ -29,7 +29,7 @@ export const SAMPLE_STUDIO_IMAGES: { label: string; url: string }[] = [
 export const MOCK_SETTINGS: SiteSettings = {
   businessName: "The Iconic Bags",
   tagline: "Architectural silhouettes crafted for modern wardrobes.",
-  announcementText: "Cash on delivery available shipping extra",
+  announcementText: "Cash on delivery available (100 Rs) shipping extra",
   contactEmail: "hello@theiconicbags.example",
   ownerEmail: "owner@theiconicbags.example",
   contactPhone: "+91 90000 00000",
@@ -38,7 +38,7 @@ export const MOCK_SETTINGS: SiteSettings = {
   state: "India",
   instagramUrl: "https://www.instagram.com/theiconicbags05/",
   instagramHandle: "@theiconicbags05",
-  freeShippingLabel: "Cash on delivery available shipping extra",
+  freeShippingLabel: "Cash on delivery available (100 Rs) shipping extra",
   isPreviewSampleContact: true,
 };
 
