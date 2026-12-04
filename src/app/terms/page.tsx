@@ -4,7 +4,8 @@ import { SectionHeader } from "@/components/ui/Primitives";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "Terms of use and prepaid ordering terms for The Iconic Bags.",
+  description:
+    "Terms of use, prepaid and COD ordering terms, shipping, and claim policies for The Iconic Bags.",
 };
 
 export default function TermsPage() {
@@ -17,18 +18,20 @@ export default function TermsPage() {
           <h2 className="font-serif text-xl text-ink">1. Orders & Pricing</h2>
           <p>
             All prices displayed on The Iconic Bags are in Indian Rupees (INR).
-            Shipping is complimentary on all orders across serviceable pincodes.
-            Product availability and colour stock are subject to real-time
-            inventory at checkout.
+            COD is also provided (₹100) + applicable shipping charges. Shipping
+            is not included in the product price. Product availability and
+            colour stock are subject to real-time inventory at checkout.
           </p>
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-serif text-xl text-ink">2. Prepaid Payments</h2>
+          <h2 className="font-serif text-xl text-ink">
+            2. Prepaid Payments &amp; Cash on Delivery
+          </h2>
           <p>
-            Orders are accepted on a prepaid basis only via Razorpay (UPI,
-            debit/credit cards, and NetBanking). Cash on Delivery is not
-            offered.
+            Orders are accepted on a prepaid basis via Razorpay (UPI,
+            debit/credit cards, and NetBanking) and Cash on Delivery is offered
+            with ₹100 additional.
           </p>
         </section>
 
