@@ -188,7 +188,7 @@ export function SiteFooter() {
 
         <div className="max-w-7xl mx-auto pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blush/75">
           <p>© {new Date().getFullYear()} The Iconic Bags. All rights reserved.</p>
-          <p>Free Shipping Across India · Prepaid Checkout via Razorpay</p>
+          <p>Pan-India Delivery (Shipping Extra) · Prepaid &amp; COD Available</p>
         </div>
       </div>
     </footer>

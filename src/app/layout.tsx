@@ -22,11 +22,11 @@ export const metadata: Metadata = {
     template: "%s | The Iconic Bags",
   },
   description:
-    "Discover architectural structured totes, everyday crossbodies, sculpted shoulder bags, and evening clutches from The Iconic Bags. Free shipping across India.",
+    "Discover architectural structured totes, everyday crossbodies, sculpted shoulder bags, and statement clutches from The Iconic Bags. Pan-India shipping with Prepaid & COD options.",
   openGraph: {
     title: "The Iconic Bags | Structured Totes, Crossbodies & Clutches",
     description:
-      "Architectural silhouettes crafted for modern wardrobes. Free shipping across India.",
+      "Home-grown designer and unique handbags at affordable pricing. Pan-India delivery via Prepaid & COD.",
     type: "website",
     siteName: "The Iconic Bags",
   },

@@ -32,7 +32,7 @@ export default function CartPage() {
       <SectionHeader
         eyebrow="Review Bag"
         title={`Shopping Bag (${cartCount})`}
-        description="Free shipping across India on every order."
+        description="Pincode-wise shipping charges apply; Cash on Delivery available with ₹100 additional."
         actionLabel="Continue Shopping"
         actionHref="/shop"
       />
@@ -46,7 +46,7 @@ export default function CartPage() {
             Your shopping bag is empty
           </h2>
           <p className="text-sm text-muted mb-6">
-            Explore structured totes, crossbodies, and clutches ready for complimentary delivery.
+            Explore structured totes, crossbodies, and clutches curated for everyday style.
           </p>
           <Link
             href="/shop"
@@ -174,10 +174,10 @@ export default function CartPage() {
               )}
               <div className="flex justify-between text-muted">
                 <span>Shipping</span>
-                <span className="font-semibold text-berry">Free</span>
+                <span className="font-medium text-ink">By pincode at checkout</span>
               </div>
               <div className="pt-3 border-t border-line flex justify-between text-base font-bold text-ink">
-                <span>Total Payable</span>
+                <span>Subtotal</span>
                 <span className="tabular-nums">{formatInr(cartSubtotal)}</span>
               </div>
             </div>
@@ -193,11 +193,11 @@ export default function CartPage() {
             <div className="space-y-2 pt-2 border-t border-line text-xs text-muted">
               <p className="flex items-center gap-2">
                 <Truck className="w-4 h-4 text-berry shrink-0" />
-                <span>Complimentary delivery across serviceable Indian pincodes.</span>
+                <span>Pincode-wise shipping charges apply · 2–3 working days dispatch.</span>
               </p>
               <p className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-berry shrink-0" />
-                <span>Prepaid checkout via Razorpay (Cards, UPI, NetBanking).</span>
+                <span>Prepaid via Razorpay &amp; Cash on Delivery (+₹100 extra).</span>
               </p>
             </div>
           </aside>

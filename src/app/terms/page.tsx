@@ -37,12 +37,13 @@ export default function TermsPage() {
 
         <section className="space-y-2">
           <h2 className="font-serif text-xl text-ink">
-            3. Cancellations & Refunds
+            3. Cancellations &amp; Refunds
           </h2>
           <p>
-            Orders that have not yet shipped can be cancelled from your customer
-            account. Prepaid refunds for cancelled unshipped orders are
-            processed back to the original Razorpay payment source.
+            Orders once shipped cannot be cancelled, and those which are not
+            shipped can be cancelled from your customer account. Prepaid refunds
+            for cancelled orders will be processed back to the original source
+            account within 5–7 working days.
           </p>
         </section>
 

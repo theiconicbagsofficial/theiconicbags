@@ -5,7 +5,7 @@ import { SectionHeader } from "@/components/ui/Primitives";
 export const metadata: Metadata = {
   title: "Returns & Exchange Policy",
   description:
-    "Static policy information regarding order cancellations, exchanges, and returns for The Iconic Bags.",
+    "Cancellation before dispatch and defective-piece exchange policy requiring a full parcel opening video for The Iconic Bags.",
 };
 
 export default function ReturnsPolicyPage() {
@@ -26,23 +26,32 @@ export default function ReturnsPolicyPage() {
             <Link href="/account" className="text-berry underline underline-offset-4">
               Account Orders
             </Link>{" "}
-            screen prior to dispatch. Once cancelled, the full prepaid amount is
-            initiated back to the original payment method.
+            screen prior to dispatch. Orders once shipped cannot be cancelled.
+            Once cancelled, the full prepaid amount is initiated back to the
+            original payment method within 5–7 working days.
           </p>
         </section>
 
-        <section className="space-y-2">
-          <h2 className="font-serif text-xl text-ink">
-            Exchanges & Post-Delivery Assistance
-          </h2>
+        <section className="space-y-2 border-l-2 border-berry pl-4 bg-cream/60 py-3 pr-3 rounded-r-[2px]">
+          <h2 className="font-serif text-xl text-ink">Exchange Policy</h2>
+          <p className="font-medium text-ink">
+            Exchanges are accepted only if the piece is defective.
+          </p>
           <p>
-            Detailed return and exchange eligibility wording will be updated
-            once finalised by The Iconic Bags prior to launch. For assistance
-            with a delivered order or transit damage, please reach out via our{" "}
+            The customer has to provide a full opening video — a continuous,
+            unedited 360-degree opening video of the parcel clearly showcasing
+            the shipping label (as outlined in our{" "}
+            <Link href="/terms" className="text-berry underline underline-offset-4">
+              Terms &amp; Conditions
+            </Link>
+            ). Claims without this complete opening video cannot be processed.
+          </p>
+          <p>
+            For exchange assistance on a defective item, please reach out via{" "}
             <Link href="/contact" className="text-berry underline underline-offset-4">
               Contact Us
             </Link>{" "}
-            page with your order number.
+            with your order number and opening video.
           </p>
         </section>
       </div>

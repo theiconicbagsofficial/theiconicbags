@@ -57,11 +57,11 @@ export function CartDrawer() {
           </button>
         </div>
 
-        {/* Free Shipping Assurance */}
+        {/* Shipping & COD Notice */}
         <div className="px-6 py-2.5 bg-cream border-b border-line flex items-center gap-2.5 text-xs text-ink">
           <Truck className="w-4 h-4 text-berry shrink-0" />
           <span>
-            Complimentary shipping included on every order across India.
+            Pincode-wise shipping applies · COD available (+₹100 extra).
           </span>
         </div>
 
@@ -184,7 +184,7 @@ export function CartDrawer() {
             <div className="space-y-1.5 text-sm">
               <div className="flex justify-between text-muted">
                 <span>Shipping</span>
-                <span className="font-semibold text-berry">Free</span>
+                <span className="font-medium text-ink">Calculated at checkout</span>
               </div>
               {savings > 0 && (
                 <div className="flex justify-between text-muted">
@@ -193,7 +193,7 @@ export function CartDrawer() {
                 </div>
               )}
               <div className="flex justify-between text-base font-semibold text-ink pt-2 border-t border-line">
-                <span>Total</span>
+                <span>Subtotal</span>
                 <span className="tabular-nums">{formatInr(cartSubtotal)}</span>
               </div>
             </div>
@@ -220,7 +220,7 @@ export function CartDrawer() {
 
             <p className="flex items-center justify-center gap-1.5 text-[11px] text-muted">
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Prepaid online checkout via Razorpay · No hidden charges</span>
+              <span>Prepaid via Razorpay &amp; COD (+₹100) · Pincode shipping extra</span>
             </p>
           </div>
         )}

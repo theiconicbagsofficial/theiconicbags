@@ -366,7 +366,7 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
               onClick={handleBuyNow}
               className="w-full min-h-[46px] border border-berry bg-blush text-ink hover:bg-cream disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold uppercase tracking-[0.18em] rounded-[2px] transition-colors"
             >
-              Buy Now · Free Shipping
+              Buy Now
             </button>
 
             {primaryWhatsApp && (
@@ -392,15 +392,15 @@ export function ProductDetailView({ productSlug }: { productSlug: string }) {
             )}
           </div>
 
-          {/* Shipping & Prepaid Trust Notes */}
+          {/* Shipping & Payment Trust Notes */}
           <div className="grid grid-cols-2 gap-3 pt-1 text-xs text-muted">
             <div className="flex items-center gap-2 bg-blush border border-line p-3 rounded-[2px]">
               <Truck className="w-4 h-4 text-berry shrink-0" />
-              <span>Free India Shipping</span>
+              <span>Pincode Shipping (2–3 Days Dispatch)</span>
             </div>
             <div className="flex items-center gap-2 bg-blush border border-line p-3 rounded-[2px]">
               <ShieldCheck className="w-4 h-4 text-berry shrink-0" />
-              <span>Razorpay Prepaid</span>
+              <span>Prepaid &amp; COD (+₹100)</span>
             </div>
           </div>
 

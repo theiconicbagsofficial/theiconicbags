@@ -200,7 +200,7 @@ export function SiteHeader() {
                         </ul>
                       </div>
                       <p className="text-[11px] text-muted border-t border-line pt-3">
-                        Free shipping across India on every piece.
+                        Pan-India delivery (pincode shipping extra) · Prepaid &amp; COD (+₹100).
                       </p>
                     </div>
                   </div>
@@ -483,8 +483,8 @@ export function SiteHeader() {
               </div>
             </div>
             <div className="p-5 border-t border-line bg-cream text-xs text-muted space-y-1.5">
-              <p className="font-semibold text-ink">Free Shipping Across India</p>
-              <p>Prepaid Checkout via Razorpay</p>
+              <p className="font-semibold text-ink">Pan-India Delivery (Shipping Extra)</p>
+              <p>Prepaid via Razorpay &amp; COD (+₹100)</p>
               <a
                 href={settings.instagramUrl}
                 target="_blank"
