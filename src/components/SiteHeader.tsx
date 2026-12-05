@@ -3,7 +3,6 @@
 import {
   ChevronDown,
   Heart,
-  Menu,
   Search,
   ShoppingBag,
   User,
@@ -25,6 +24,68 @@ const QUICK_SEARCHES = [
   "Terracotta",
 ];
 
+/** The Shop menu: silhouettes on the left, curated edits on the right. Shared by the laptop and phone headers. */
+function ShopMenuPanel({
+  categories,
+  onNavigate,
+  className,
+}: {
+  categories: { id: string; name: string; slug: string }[];
+  onNavigate: () => void;
+  className: string;
+}) {
+  return (
+    <div className={`grid bg-elevated border border-line shadow-xl z-50 ${className}`}>
+      <div>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold mb-3">By Silhouette</p>
+        <ul className="space-y-2.5">
+          <li>
+            <Link href="/shop" onClick={onNavigate} className="text-sm font-medium text-ink hover:text-berry block py-0.5">
+              All Handbags
+            </Link>
+          </li>
+          {categories.map((cat) => (
+            <li key={cat.id}>
+              <Link
+                href={`/shop?category=${cat.slug}`}
+                onClick={onNavigate}
+                className="text-sm text-muted hover:text-ink block py-0.5 transition-colors"
+              >
+                {cat.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="border-l border-line pl-5 sm:pl-6 flex flex-col justify-between gap-4">
+        <div>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold mb-3">Curated Edits</p>
+          <ul className="space-y-2.5">
+            <li>
+              <Link href="/shop?filter=new" onClick={onNavigate} className="text-sm text-ink hover:text-berry block py-0.5">
+                New Arrivals
+              </Link>
+            </li>
+            <li>
+              <Link href="/shop?filter=bestsellers" onClick={onNavigate} className="text-sm text-ink hover:text-berry block py-0.5">
+                Bestsellers
+              </Link>
+            </li>
+            <li>
+              <Link href="/track" onClick={onNavigate} className="text-sm text-muted hover:text-ink block py-0.5">
+                Track an Order
+              </Link>
+            </li>
+          </ul>
+        </div>
+        <p className="text-[11px] text-muted border-t border-line pt-3">
+          Pan-India delivery (pincode shipping extra) · Prepaid &amp; COD (+₹100).
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
   const router = useRouter();
@@ -41,13 +102,11 @@ export function SiteHeader() {
   } = useStore();
 
   const [shopMenuOpen, setShopMenuOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     setShopMenuOpen(false);
-    setMobileMenuOpen(false);
     setIsSearchOpen(false);
   }, [pathname, setIsSearchOpen]);
 
@@ -80,7 +139,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 no-print">
       {/* Announcement Bar */}
-      <div className="bg-rose-soft text-ink text-[11px] sm:text-xs tracking-[0.14em] uppercase py-2.5 px-4 text-center border-b border-line font-semibold">
+      <div className="bg-rose-soft text-ink text-[10px] sm:text-xs tracking-[0.08em] sm:tracking-[0.14em] uppercase py-2 sm:py-2.5 px-3 sm:px-4 text-center border-b border-line font-semibold">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-3 flex-wrap">
           <span>{settings.announcementText}</span>
           <span className="hidden sm:inline opacity-45" aria-hidden="true">
@@ -94,18 +153,9 @@ export function SiteHeader() {
 
       {/* Main Split Editorial Bar */}
       <div className="bg-blush/95 backdrop-blur-md border-b border-line">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-[72px] lg:h-[86px] grid grid-cols-[1fr_auto_1fr] items-center gap-1 sm:gap-2">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-[60px] sm:h-[68px] lg:h-[86px] grid grid-cols-[1fr_auto_1fr] items-center gap-1 sm:gap-2">
           {/* Left Navigation (Desktop) & Hamburger (Mobile) */}
           <div className="flex items-center gap-0.5 sm:gap-1 lg:gap-6">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open navigation menu"
-              className="lg:hidden inline-flex items-center justify-center w-10 sm:w-11 h-11 -ml-1.5 sm:-ml-2 text-ink hover:text-berry transition-colors"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
-
             <button
               type="button"
               onClick={() => setIsSearchOpen(!isSearchOpen)}
@@ -136,74 +186,11 @@ export function SiteHeader() {
                 </button>
 
                 {shopMenuOpen && (
-                  <div className="absolute left-0 top-full w-[520px] bg-elevated border border-line shadow-xl p-6 grid grid-cols-2 gap-6 z-50 rounded-[2px]">
-                    <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold mb-3">
-                        By Silhouette
-                      </p>
-                      <ul className="space-y-2.5">
-                        <li>
-                          <Link
-                            href="/shop"
-                            onClick={() => setShopMenuOpen(false)}
-                            className="text-sm font-medium text-ink hover:text-berry block py-0.5"
-                          >
-                            All Handbags
-                          </Link>
-                        </li>
-                        {categories.map((cat) => (
-                          <li key={cat.id}>
-                            <Link
-                              href={`/shop?category=${cat.slug}`}
-                              onClick={() => setShopMenuOpen(false)}
-                              className="text-sm text-muted hover:text-ink block py-0.5 transition-colors"
-                            >
-                              {cat.name}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="border-l border-line pl-6 flex flex-col justify-between">
-                      <div>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold mb-3">
-                          Curated Edits
-                        </p>
-                        <ul className="space-y-2.5">
-                          <li>
-                            <Link
-                              href="/shop?filter=new"
-                              onClick={() => setShopMenuOpen(false)}
-                              className="text-sm text-ink hover:text-berry block py-0.5"
-                            >
-                              New Arrivals
-                            </Link>
-                          </li>
-                          <li>
-                            <Link
-                              href="/shop?filter=bestsellers"
-                              onClick={() => setShopMenuOpen(false)}
-                              className="text-sm text-ink hover:text-berry block py-0.5"
-                            >
-                              Bestsellers
-                            </Link>
-                          </li>
-                          <li>
-                            <Link
-                              href="/track"
-                              onClick={() => setShopMenuOpen(false)}
-                              className="text-sm text-muted hover:text-ink block py-0.5"
-                            >
-                              Track an Order
-                            </Link>
-                          </li>
-                        </ul>
-                      </div>
-                      <p className="text-[11px] text-muted border-t border-line pt-3">
-                        Pan-India delivery (pincode shipping extra) · Prepaid &amp; COD (+₹100).
-                      </p>
-                    </div>
-                  </div>
+                  <ShopMenuPanel
+                    categories={categories}
+                    onNavigate={() => setShopMenuOpen(false)}
+                    className="absolute left-0 top-full w-[520px] grid-cols-2 gap-6 p-6 rounded-[2px]"
+                  />
                 )}
               </div>
 
@@ -303,6 +290,53 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
+
+        {/* Phone and tablet: the same links as the laptop bar, in a row under the logo */}
+        <div className="lg:hidden relative border-t border-line/70">
+          {shopMenuOpen && (
+            <button
+              type="button"
+              aria-label="Close shop menu"
+              onClick={() => setShopMenuOpen(false)}
+              className="fixed inset-0 z-40 cursor-default"
+            />
+          )}
+          <nav
+            aria-label="Primary"
+            className="relative z-50 max-w-7xl mx-auto px-4 h-11 flex items-center justify-between sm:justify-center gap-3 min-[380px]:gap-4 sm:gap-8 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            <button
+              type="button"
+              aria-expanded={shopMenuOpen}
+              onClick={() => setShopMenuOpen((v) => !v)}
+              className="shrink-0 inline-flex items-center gap-1 text-[10px] min-[380px]:text-[10.5px] sm:text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.16em] text-ink hover:text-berry py-3 transition-colors"
+            >
+              <span>Shop</span>
+              <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${shopMenuOpen ? "rotate-180" : ""}`} />
+            </button>
+            {[
+              { href: "/shop?filter=new", label: "New In" },
+              { href: "/shop?filter=bestsellers", label: "Bestsellers" },
+              { href: "/about", label: "About" },
+              { href: "/track", label: "Track Order" },
+            ].map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="shrink-0 text-[10px] min-[380px]:text-[10.5px] sm:text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.16em] text-ink hover:text-berry py-3 transition-colors"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+          {shopMenuOpen && (
+            <ShopMenuPanel
+              categories={categories}
+              onNavigate={() => setShopMenuOpen(false)}
+              className="absolute inset-x-0 top-full grid-cols-2 gap-5 p-5 border-x-0"
+            />
+          )}
+        </div>
       </div>
 
       {/* Expandable Live Search Drawer */}
@@ -386,114 +420,6 @@ export function SiteHeader() {
                 ))}
               </div>
             )}
-          </div>
-        </div>
-      )}
-
-      {/* Mobile Drawer Navigation */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div
-            className="fixed inset-0 bg-ink/45 backdrop-blur-[2px]"
-            onClick={() => setMobileMenuOpen(false)}
-          />
-          <div className="relative w-full max-w-[320px] bg-blush h-full border-r border-line flex flex-col justify-between overflow-y-auto z-10">
-            <div>
-              <div className="px-5 py-4 border-b border-line flex items-center justify-between">
-                <Logo compact />
-                <button
-                  type="button"
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-label="Close navigation menu"
-                  className="w-11 h-11 inline-flex items-center justify-center text-ink"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              <div className="p-5 space-y-6">
-                <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold mb-3">
-                    Shop Handbags
-                  </p>
-                  <ul className="space-y-1">
-                    <li>
-                      <Link
-                        href="/shop"
-                        className="block py-2.5 text-sm font-medium text-ink border-b border-line/60"
-                      >
-                        All Handbags
-                      </Link>
-                    </li>
-                    {categories.map((cat) => (
-                      <li key={cat.id}>
-                        <Link
-                          href={`/shop?category=${cat.slug}`}
-                          className="block py-2.5 text-sm text-ink border-b border-line/60"
-                        >
-                          {cat.name}
-                        </Link>
-                      </li>
-                    ))}
-                    <li>
-                      <Link
-                        href="/shop?filter=new"
-                        className="block py-2.5 text-sm text-ink border-b border-line/60"
-                      >
-                        New Arrivals
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        href="/shop?filter=bestsellers"
-                        className="block py-2.5 text-sm text-ink"
-                      >
-                        Bestsellers
-                      </Link>
-                    </li>
-                  </ul>
-                </div>
-
-                <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold mb-3">
-                    Client Services
-                  </p>
-                  <ul className="space-y-1 text-sm">
-                    <li>
-                      <Link href={customer ? "/account" : "/login"} className="block py-2 text-ink">
-                        {customer ? "My Account & Orders" : "Sign In / Create Account"}
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/track" className="block py-2 text-ink">
-                        Track Order
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/about" className="block py-2 text-ink">
-                        About The Iconic Bags
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/contact" className="block py-2 text-ink">
-                        Contact Us
-                      </Link>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-            <div className="p-5 border-t border-line bg-cream text-xs text-muted space-y-1.5">
-              <p className="font-semibold text-ink">Pan-India Delivery (Shipping Extra)</p>
-              <p>Prepaid via Razorpay &amp; COD (+₹100)</p>
-              <a
-                href={settings.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block underline text-berry pt-1"
-              >
-                Instagram {settings.instagramHandle}
-              </a>
-            </div>
           </div>
         </div>
       )}
