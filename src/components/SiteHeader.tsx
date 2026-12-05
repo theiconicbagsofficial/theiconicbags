@@ -3,6 +3,7 @@
 import {
   ChevronDown,
   Heart,
+  Menu,
   Search,
   ShoppingBag,
   User,
@@ -29,13 +30,16 @@ function ShopMenuPanel({
   categories,
   onNavigate,
   className,
+  stacked = false,
 }: {
   categories: { id: string; name: string; slug: string }[];
   onNavigate: () => void;
   className: string;
+  /** One column, for the phone drawer */
+  stacked?: boolean;
 }) {
   return (
-    <div className={`grid bg-elevated border border-line shadow-xl z-50 ${className}`}>
+    <div className={`grid ${stacked ? "" : "bg-elevated border border-line shadow-xl z-50"} ${className}`}>
       <div>
         <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold mb-3">By Silhouette</p>
         <ul className="space-y-2.5">
@@ -57,7 +61,7 @@ function ShopMenuPanel({
           ))}
         </ul>
       </div>
-      <div className="border-l border-line pl-5 sm:pl-6 flex flex-col justify-between gap-4">
+      <div className={`flex flex-col justify-between gap-4 ${stacked ? "border-t border-line pt-5" : "border-l border-line pl-5 sm:pl-6"}`}>
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold mb-3">Curated Edits</p>
           <ul className="space-y-2.5">
@@ -102,11 +106,13 @@ export function SiteHeader() {
   } = useStore();
 
   const [shopMenuOpen, setShopMenuOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     setShopMenuOpen(false);
+    setMobileMenuOpen(false);
     setIsSearchOpen(false);
   }, [pathname, setIsSearchOpen]);
 
@@ -153,9 +159,18 @@ export function SiteHeader() {
 
       {/* Main Split Editorial Bar */}
       <div className="bg-blush/95 backdrop-blur-md border-b border-line">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-[60px] sm:h-[68px] lg:h-[86px] grid grid-cols-[1fr_auto_1fr] items-center gap-1 sm:gap-2">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-[72px] lg:h-[86px] grid grid-cols-[1fr_auto_1fr] items-center gap-1 sm:gap-2">
           {/* Left Navigation (Desktop) & Hamburger (Mobile) */}
           <div className="flex items-center gap-0.5 sm:gap-1 lg:gap-6">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open navigation menu"
+              className="lg:hidden inline-flex items-center justify-center w-10 sm:w-11 h-11 -ml-1.5 sm:-ml-2 text-ink hover:text-berry transition-colors"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+
             <button
               type="button"
               onClick={() => setIsSearchOpen(!isSearchOpen)}
@@ -290,53 +305,6 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
-
-        {/* Phone and tablet: the same links as the laptop bar, in a row under the logo */}
-        <div className="lg:hidden relative border-t border-line/70">
-          {shopMenuOpen && (
-            <button
-              type="button"
-              aria-label="Close shop menu"
-              onClick={() => setShopMenuOpen(false)}
-              className="fixed inset-0 z-40 cursor-default"
-            />
-          )}
-          <nav
-            aria-label="Primary"
-            className="relative z-50 max-w-7xl mx-auto px-4 h-11 flex items-center justify-between sm:justify-center gap-3 min-[380px]:gap-4 sm:gap-8 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            <button
-              type="button"
-              aria-expanded={shopMenuOpen}
-              onClick={() => setShopMenuOpen((v) => !v)}
-              className="shrink-0 inline-flex items-center gap-1 text-[10px] min-[380px]:text-[10.5px] sm:text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.16em] text-ink hover:text-berry py-3 transition-colors"
-            >
-              <span>Shop</span>
-              <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${shopMenuOpen ? "rotate-180" : ""}`} />
-            </button>
-            {[
-              { href: "/shop?filter=new", label: "New In" },
-              { href: "/shop?filter=bestsellers", label: "Bestsellers" },
-              { href: "/about", label: "About" },
-              { href: "/track", label: "Track Order" },
-            ].map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="shrink-0 text-[10px] min-[380px]:text-[10.5px] sm:text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.16em] text-ink hover:text-berry py-3 transition-colors"
-              >
-                {l.label}
-              </Link>
-            ))}
-          </nav>
-          {shopMenuOpen && (
-            <ShopMenuPanel
-              categories={categories}
-              onNavigate={() => setShopMenuOpen(false)}
-              className="absolute inset-x-0 top-full grid-cols-2 gap-5 p-5 border-x-0"
-            />
-          )}
-        </div>
       </div>
 
       {/* Expandable Live Search Drawer */}
@@ -420,6 +388,55 @@ export function SiteHeader() {
                 ))}
               </div>
             )}
+          </div>
+        </div>
+      )}
+      {/* Phone drawer: the same menu and links as the laptop bar */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex">
+          <div className="fixed inset-0 bg-ink/45 backdrop-blur-[2px]" onClick={() => setMobileMenuOpen(false)} />
+          <div className="relative w-full max-w-[320px] bg-blush h-full border-r border-line flex flex-col overflow-y-auto z-10">
+            <div className="px-5 py-4 border-b border-line flex items-center justify-between">
+              <Logo compact />
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close navigation menu"
+                className="w-11 h-11 inline-flex items-center justify-center text-ink"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-6">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink mb-4">Shop</p>
+                <ShopMenuPanel
+                  categories={categories}
+                      onNavigate={() => setMobileMenuOpen(false)}
+                  className="grid-cols-1 gap-5"
+                  stacked
+                />
+              </div>
+
+              <nav aria-label="Primary" className="border-t border-line pt-5 flex flex-col">
+                {[
+                  { href: "/shop?filter=new", label: "New In" },
+                  { href: "/shop?filter=bestsellers", label: "Bestsellers" },
+                  { href: "/about", label: "About" },
+                  { href: "/track", label: "Track Order" },
+                ].map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="py-3 text-xs font-semibold uppercase tracking-[0.16em] text-ink hover:text-berry border-b border-line/60 last:border-b-0 transition-colors"
+                  >
+                    {l.label}
+                  </Link>
+                ))}
+              </nav>
+            </div>
           </div>
         </div>
       )}
